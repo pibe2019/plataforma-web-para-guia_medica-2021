@@ -1,0 +1,140 @@
+/*CONTENEDOR INGRESAR DATOS DE ESTABLECIMIENTO*/
+.contenedorRegistroDatosPrimeraVez{
+	*text-align: center;
+}
+.contenedorRegistroDatosPrimeraVez form{
+	max-width: 70%;
+	min-width: 35%;
+	display: flex;
+	flex-direction: column;
+	margin: 10px auto;
+	*border: 1px solid;
+}
+.contenedorRegistroDatosPrimeraVez form input{
+	border: 1px solid #5C7DC0;
+	margin: 5px 0; 
+	padding: 2px 2px;
+	border-radius: 5px;
+}
+.contenedorRegistroDatosPrimeraVez form select, .contenedorRegistroDatosPrimeraVez form textarea{
+	margin: 5px 0;
+	border-radius: 5px;
+}
+.contenedorRegistroDatosPrimeraVez form textarea{
+	border: 1px solid #5C7DC0;
+	height: 100px;
+	max-height: 110px;
+}
+.contenedorRegistroDatosPrimeraVez form .inputt{
+	max-width: 50%;
+	margin: 5px 20%;
+	font-family: 'Lato', sans-serif;
+	cursor: pointer;
+	border: 1px solid #F08989;
+	padding: 4px 5px;
+}
+.contenedorRegistroDatosPrimeraVez form .inputt:hover{
+	background-color: #D2E6E9;
+}
+/*CONTENEDOR ESPECIALIDADES*/
+.contenedorAddEspecialidaPorPrimeraVez h4{
+	text-align: center;
+	margin-top: 10px;
+	margin-bottom: 15px; 
+}
+.contenedorAddEspecialidaPorPrimeraVez form{
+	text-align: center;
+}
+.contenedorAddEspecialidaPorPrimeraVez form label{
+	*border: 1px solid #5C7DC0;
+	cursor: pointer;
+	border-radius: 2px;
+	padding:2px 3px ;
+	display: inline-block;
+	margin: 7px 5px;
+	box-shadow: 0 0 20px 1px rgba(0,0,0, 0.3);
+}
+.contenedorAddEspecialidaPorPrimeraVez form #cajadelboton{
+	text-align: center;
+}
+.contenedorAddEspecialidaPorPrimeraVez form #botonGuardarSeguir{
+	max-width: 50%;
+	font-family: 'Lato', sans-serif;
+	cursor: pointer;
+	border: 1px solid #F08989;
+	padding: 4px 5px;
+	border-radius: 3px;
+	margin-top: 15px;
+	margin-bottom: 15px;
+}
+.contenedorAddEspecialidaPorPrimeraVez form #botonGuardarSeguir:hover{
+	background-color: #D2E6E9;
+}
+/*CONTENEDOR REGISTRAR DOCTOR*/
+.contenedorAddDoctorPrimeraVez h4{
+	text-align: center;
+	margin-top: 10px;
+	margin-bottom: 15px; 
+}
+.contenedorAddDoctorPrimeraVez form{
+	display: flex;
+	flex-direction: column;
+	max-width: 70%;
+	margin: 10px auto;
+}
+.contenedorAddDoctorPrimeraVez form input{
+	border: 1px solid #5C7DC0;
+	margin: 5px 0; 
+	padding: 2px 2px;
+	border-radius: 5px;
+}
+.contenedorAddDoctorPrimeraVez form select, .contenedorAddDoctorPrimeraVez form textarea{
+	margin: 5px 0;
+	border-radius: 5px;
+}
+.contenedorAddDoctorPrimeraVez form textarea{
+	border: 1px solid #5C7DC0;
+	height: 100px;
+	max-height: 110px;
+	max-width: 700px;
+}
+.contenedorAddDoctorPrimeraVez form .inputt{
+	max-width: 50%;
+	margin: 5px 25%;
+	font-family: 'Lato', sans-serif;
+	cursor: pointer;
+	border: 1px solid #F08989;
+	padding: 4px 5px;
+}
+.contenedorAddDoctorPrimeraVez form .inputt:hover{
+	background-color: #D2E6E9;
+}
+@media screen and (max-width: 466px){
+	/*CONTENEDOR INGRESAR DATOS DE ESTABLECIMIENTO*/
+	.contenedorRegistroDatosPrimeraVez form{
+	max-width: 90%;
+	transition: all 500ms linear;
+	}
+	.contenedorRegistroDatosPrimeraVez form .inputt{
+		margin-bottom: 10px;
+	}
+	/*CONTENEDOR ESPECIALIDADES*/
+	.contenedorAddEspecialidaPorPrimeraVez h4{
+		font-size: .9rem;
+	}
+	.contenedorAddEspecialidaPorPrimeraVez form label{
+		font-size: .9rem;
+	}
+	/*CONTENEDOR REGISTRAR DOCTOR*/
+	.contenedorAddDoctorPrimeraVez h4{
+		font-size: .9rem;
+	}
+	.contenedorAddDoctorPrimeraVez form label{
+		font-size: .9rem;
+	}
+	.contenedorAddDoctorPrimeraVez form{
+	max-width: 90%;
+	transition: all 500ms linear;
+	}
+
+}

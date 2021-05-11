@@ -1,0 +1,37 @@
+<?php
+include('conexion.php');
+$cn= conectarse();
+?>
+<?php 
+$sqlEstablecimiento="SELECT e.codigoEstablecimiento, e.nombreEstablecimiento, e.codigoUsuarioRepresentante, r.nombreRe, r.apellidoRe from establecimientodesalud as e join representante as r on r.idrepresentante= e.codigoUsuarioRepresentante";
+$resultEsta=mysqli_query($cn,$sqlEstablecimiento);
+?>
+<div>
+<select  id="seleccion" onchange="filtroRepresentante();">
+	<option>seleccione filtro</option>
+	<option value="representante">mostrar Representante sin registro de establecimiento</option>
+    <option value="establecimientoRepresentante">mostrar Establecimientos con su Representante</option>
+</select>
+<div id="busqueda">
+<table border="2">
+    <tr>
+    	<th></th>
+		<th>Nombre Establecimientos</th>
+		<th>Nombre Representante</th>
+	</tr>
+<?php while($reEstablecimientos=mysqli_fetch_array($resultEsta)){?>
+	<tr>
+		<td>
+			<button  title="clic para editar, eliminar o agregar doctores y especialidades al establecimiento.." onclick="menuEstablecimiento( <?php echo $reEstablecimientos['codigoEstablecimiento']?>,'<?php echo $reEstablecimientos['nombreEstablecimiento']?>');">Administrar&nbsp</button>
+		</td>
+        <td>
+        	<button  title="clic para entrar.." onclick="gestionarEstablecimiento(<?php echo $reEstablecimientos['codigoEstablecimiento']?>);"><?php echo $reEstablecimientos['nombreEstablecimiento']?>&nbsp</button>
+        </td>
+        <td>
+        	<button title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $reEstablecimientos['codigoUsuarioRepresentante']?>,'mostraEditarRepresentante','rce');"><?php echo $reEstablecimientos['apellidoRe']?>&nbsp<?php echo $reEstablecimientos['nombreRe']?></button>
+        </td>
+	</tr>
+<?php } ?>
+</table>
+</div>
+</div>

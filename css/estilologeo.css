@@ -1,0 +1,84 @@
+/*VISTA PRINCIPAL INDEX CON BARRA SUPERIOR DE MENU*/
+body{
+	background: url("https://fondosmil.com/fondo/6731.jpg") no-repeat center center fixed;
+    *background: blue;
+    font-family: Arial, Helvetica, sans-serif;
+    *border: 1px solid red;
+    *background-position:50% 50%;
+    background-size: 100% 100%;
+    *background-repeat: no-repeat;
+    *position:absolute; 
+    *z-index:10; 
+}
+.header{
+	margin-top: 0px;
+	background: #0178f8;
+	color: rgba(0,0,0,0.8);
+	border-radius: 10px;
+	height: 50px;
+	line-height: 50px;
+}
+#contenedorUsuario{ 
+	margin-top:30px;
+	width: 60%;
+	margin: 3% auto;
+	text-align: center; 
+	/*border: 1px solid black;*/ 
+background:-webkit-linear-gradient(bottom, rgba(1,120,248, 0.9) 25%,#cfffff);
+	*background: rgba(1,120,248, 0.1);
+	padding: 20px;
+	*max-width: 60%;
+	 /*margin: 40px auto;*/
+	border-radius: 10px;
+	box-shadow: 0 0 20px 1px rgba(0,0,0, 0.3);
+}
+.input{
+	font-size: 1.0em;
+	border: 1px solid #80868B;
+	border-radius: 10px;
+	padding: 10px;
+	width: 90%;
+	margin-top: 5%;	
+}
+.inputt{
+	cursor: pointer;
+	*background:-webkit-linear-gradient(top,#0178f8 ,#cfffff);
+	outline: none;
+	border: 1px solid #80868B;
+	font-size: 1.2em;
+	padding: 7px;
+	width: 40%;
+	margin-top: 5%;
+	border-radius: 10px;	
+}
+.inputt:hover{	
+	border: 1px solid #63B7EF;
+	color: #025554;
+}
+/*contro+shift+c:paleta de colores;*/
+@media (max-width: 500px) {
+    body {
+    	padding-top: 70px;
+    	background-image:url(../imagenes/doctor.jpg);
+        *background-image: url("https://us.123rf.com/450wm/pitinan/pitinan1802/pitinan180200099/94805298-concepto-m%C3%A9dico-de-la-atenci%C3%B3n-sanitaria-doctor-en-hospital-con-la-interfaz-moderna-de-los-iconos-m%C3%A9dicos-q.jpg?ver=6");
+        *border: 2px solid #80868B;
+        transition: all 700ms linear;
+    }
+    #contenedorUsuario{   	
+    	width: 80%;
+    	transition: all 700ms linear;
+    	background:-webkit-linear-gradient(bottom, rgba(1,120,248, 0.6) 25%,#cfffff);
+    }
+}
+@media screen and (max-width: 290px){
+	.inputt{
+		width: auto;
+	}
+	header h1{
+		font-size: 25px;
+		width: auto;
+	}
+	#contenedorUsuario{
+		min-width: 195px;
+	}
+}

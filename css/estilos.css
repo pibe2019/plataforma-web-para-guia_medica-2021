@@ -1,0 +1,209 @@
+
+*{
+	margin: 0;
+	padding: 0;
+	font-family: arial;
+	box-sizing: border-box;
+
+}
+.geo{
+	text-align: center;
+	background: rgba(57,133,248,.97); 
+}
+header{
+	width: 100%;
+	height: 50px;
+	background: #0178f8;
+}
+#noMueve{/*para q no se mueba la barra superior,menu y habiso de geolocaliza...*/
+list-style: none;
+    position: sticky;
+    top:0px;
+}
+.menu{
+	*border: 1px solid red;
+	width: 100%;
+	height: 50px;
+	display: flex;
+	perspective: 190px;
+}
+.menu ul{
+		*border: 1px solid;
+	display: flex;
+	margin: auto;
+}
+.menu li{
+		*border: 1px solid;
+	list-style: none;
+	padding: 15px 20px;
+}
+.menu li:hover{
+	background: rgba(0,0,0,0.3);
+	color: white;
+	cursor: pointer;
+	transition: all 300ms;
+	*touch-action:auto;
+}
+.menu ul li ul{/* el menu de la opcion acceder */
+	*border:1px solid red;
+	margin-left: -21PX;
+	flex-direction: column;
+	position: absolute;
+	background: #0178f8;
+	margin-top: 15px;
+	transform: rotateY(240deg) scale(0);/* el asterisco "*" es paraevitar q se ejecute la linea */
+	transition: all 1s;
+	box-shadow: 1px 1px 10px 0px black;/*sombra negra  del cuadro de las opciones detergente y ..*/
+}
+.menu ul li:hover > ul{/*(espacios afectan)*/
+	transform: rotateY(0deg) scale(1);
+	transition: all 0.7s;/*velocida de desgloce de las opciones de acceder*/
+}
+.papa:before{/*(espacios afectan)menu ul li ul  LA flechica q apunta  hacia productos*/
+	*border: 1px solid red;
+	content: '';
+	width: 0;
+	height: 0;
+	border-right: 10px solid transparent;
+	border-left: 10px solid transparent;
+	border-bottom:8px solid rgba(13,12,42,0.4);
+	position: absolute;
+	margin-top: -10px;
+	margin-left: 0px;
+}
+.menu ul li ul li ul li{
+	position: relative;
+}
+.menu ul li ul li:hover > ul{
+	transform: rotateY(0deg); scale(1);
+}
+/*responsi a dispositivos moviles*/
+@media screen and (max-width: 545px){
+	.menu ul li ul{
+		margin-left: -64px;
+	}
+	#li{
+		*font: Arial 20px verdana, sans-serif;
+		font-size: 15px;
+		*border:1px solid black;
+		padding:10px 10px;
+	}
+	.papa a li {
+		padding:10px 5px;
+		*border:1px solid green;
+	}
+    .geo{
+	background: rgba(57,133,248,.97); 
+	font-size: 20px;
+    }
+    .papa:before{
+    	margin-left: 80px;
+    }
+    a{
+    	*border:1px solid white;
+    }
+    nav > ul{
+    	*border:1px solid red;
+    	margin-top: 100px;
+    	margin-bottom: 0;
+    }
+    nav{
+    	*border:1px solid blue;
+    }
+    
+}
+@media screen and (max-width: 361px){
+	.papa:before{
+    	margin-left: 80px;
+    	margin-top: -10px;
+    }
+    .menu ul li .papa{
+		*border:1px solid red;
+		margin-top: 23px;
+	}
+	#li{
+		font-size: 15px;
+		*border:1px solid black;
+		padding:10px 6px;
+	}
+	.menu ul li ul{
+		*position: relative;
+		display: flex;
+		*border:1px solid black;
+		*margin-left: 0px;
+		top: 27px;
+	}
+}
+@media screen and (max-width: 335px){
+		#li{
+		font-size: 13px;
+		*border:1px solid black;
+		padding:10px 10px;
+	}
+	 .menu ul li .papa{
+		*border:1px solid red;
+		*margin-left: -50px;
+	}
+	.papa:before{
+    	margin-left: 65px;
+    	margin-top: -10px;
+    }
+}
+@media screen and (max-width: 266px){
+	#li{
+		font-size: 13px;
+		padding:10px 2px;
+	}
+	.geo{
+	font-size: 15px;
+    }
+     .menu ul li .papa{
+		margin-left: -50px;
+	}
+	.papa:before{
+    	margin-left: 55px;
+    }
+
+}
+ @media screen and (max-width: 251px){/*251*/
+       .body{
+      min-width: 251px;/*ancho de la ventana principal q esta con la barra de menu 3D*/
+    }
+    }
+/*
+
+
+.Detergentes {/*menu ul li ul li ul propiedades de la caja q contiene a fregar y carro 
+	right: -55px;
+	top: -12px;
+	background: #b87113;
+}
+.Esponjas {/*menu ul li ul li ul propiedades de la caja q contiene a fregar y carro 
+	right: -94px;
+	top: 36px;
+	background: #b87113;
+}
+.Esponjas:before{/*(espacios afectan)menu ul li ul li ul  flechita de la caja fregar, carro
+	position: absolute;
+	content: '';
+	width: 0;
+	height: 0;
+	border-right: 10px solid transparent;
+	border-left: 10px solid transparent;
+	border-bottom: 8px solid #1CA6B9;
+	margin-top: 19px;
+	margin-left: -17px; 
+	transform: rotate(-90deg);
+}
+.Detergentes:before{/*(espacios afectan)menu ul li ul li ul  flechita de la caja fregar, carro 
+	position: absolute;
+	content: '';
+	width: 0;
+	height: 0;
+	border-right: 10px solid transparent;
+	border-left: 10px solid transparent;
+	border-bottom: 8px solid #1CA6B9;
+	margin-top: 19px;
+	margin-left: -17px; 
+	transform: rotate(-90deg);
+}*/

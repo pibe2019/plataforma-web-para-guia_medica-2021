@@ -1,0 +1,313 @@
+@media screen and (max-width: 730px){
+	#contenedoraes #sidebar{/*posision inicial de la barra*/
+   position: fixed;/*posicion fija*/
+   width: 198px;
+   height: 100%;
+   left: -198px;/*la barra lateral desaparece x completo*/
+   transition: all 500ms linear;
+   *border:2px solid black;
+   background: rgba(24, 77, 95, .9);
+    }
+    #contenedoraes #sidebar aside{/*posision inicial de la barra*/
+    background: rgba(24, 77, 95, .5);
+    }
+    #sidebar aside nav ul li #foto{
+	opacity: 0.2;
+    }
+    
+    #contenedoraes #sidebar.active{/*click y la barra se expande*//*ACTIVA EL JS*/
+    left: 0px;
+    }
+	section #mostrarMenu{/*contenedor principal(se muestra la informacion del stablecimiento)*/
+		*background-color: red;
+	    margin-left:0px;
+	    width: 100%;
+   }
+    section #mostrarMenu.mostrarMenu-expande{/*agrega la clase cuando se da click al toggle para q no se corra el contenedor principal*/
+	*background-color: red;
+	border: 1px solid;
+	margin-left:0px;
+	width: 100%;
+	transition: all 500ms linear;/*se expande lentamente*/
+    }
+}
+@media screen and (max-width: 570px){
+	/*scrolll a tabla datos doctor para q no se desvorde la tabla*/
+	#contenerodrTableDatosDoctor{
+	overflow-x: auto;
+	max-height: 80%;
+    }
+    #contenerodrTableDatosDoctor::-webkit-scrollbar{
+    	*height: 5px;
+    	*width: 0px;
+    	*border: 0px solid;
+    }
+}
+@media screen and (max-width: 520px){
+	.tablaDoctores #sacar{/*desaparesco la columna 'colegiatura'*/
+		display: none;
+	}
+}
+/*MODAL EDITAR y agregar DOCTOR*/
+@media screen and (max-width: 500px){
+	#nomApellidoModalEditarDoc #labelNombre{
+		padding-left: 12px;
+	}
+	#nomApellidoModalEditarDoc #labelApellido{
+		margin-top: 3px;
+	}
+    #labelPrecioConsultaEditDoctor,#labelEdadEditDoc,#labelColegiaturaEditDoctor{
+		margin-top: 5px;
+	}
+    .bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE{/*textarea*/
+    	min-width: 250px;
+    	width: 250px;
+    	max-width: 280px;
+    	transition: all 500ms linear;/* lentamente*/
+    }
+    .bodyModal{
+    	overflow-y: auto;
+    	height: 92%;
+		width: 83%;
+		transition: all 800ms linear;/*se expande lentamente*/
+	}
+	.bodyModal #editDocButton{/*butoon*/
+	padding-bottom: 10px;
+    }
+    /*AGREGAR Doctorº*/
+    #nomApellidoModalAddDoc #labelNombre{
+		padding-left: 12px;
+	}
+	#nomApellidoModalAddDoc #labelApellido{
+		margin-top: 3px;
+	}
+	#labelPrecioConsultaAddDoctor,#labelEdadAddDoc,#labelColegiaturaAddDoctor{
+		margin-top: 5px;
+	}
+	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE{/*textarea*/
+    	min-width: 250px;
+    	width: 250px;
+    	max-width: 280px;
+    	transition: all 500ms linear;/* lentamente*/
+    }
+    .bodyModalAgregarDoctor{
+    	overflow-y: auto;
+    	height: 84%;
+		width: 82%;
+		transition: all 800ms linear;/*se expande lentamente*/
+	}
+	.bodyModalAgregarDoctor #addDocButton{/*butoon*/
+	padding-bottom: 10px;
+    }
+
+}
+@media screen and (max-width: 466px){
+	/*achicar letra contenedor principal, de Menu Principal 'especialidd, doc, establecimeito'*/
+	table #tbody td button{
+	transition: all 500ms linear;/*se expande lentamente*/
+	font-size: .7rem;
+   }
+}
+@media screen and (max-width: 440px){
+	/*modal editar doctor*/
+	#nomApellidoModalEditarDoc #labelApellido{
+		margin-top: 5px;
+		transition: all 500ms linear;
+	}
+	#nomApellidoModalEditarDoc #labelNombre{
+		padding-left: 15px;
+	}
+	/*modal AGREGAR doctor*/
+	#nomApellidoModalAddDoc #labelApellido{
+		margin-top: 5px;
+		transition: all 500ms linear;
+	}
+	#nomApellidoModalAddDoc #labelNombre{
+		padding-left: 15px;
+	}
+	/*////////////////////////////////*/
+   #contenedoraes #sidebar .toggle-btn{
+    position: fixed;/*absolute*/
+    left: 5px;/*198*/
+    top: 0.7%;/*1*/
+    cursor: pointer;
+    background: rgba(25, 117, 143, 0.8);
+    transition: all 500ms linear;/*se expande lentamente*/
+    }
+    #contenedoraes #sidebar .toggle-btn span{
+    display: block;
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+    border: 1px solid #19758F; 
+    }
+/*achicar letra contenedor Datos de usuario*/
+   .formularioEditarUsuario div #labelnombre{/*afecta el nombre y apellido*/
+   	font-size: .9rem;
+	}
+	.formularioEditarUsuario div #labeldni{/*afecta el nombre y apellido*/
+   	font-size: .9rem;
+	}
+	.formularioEditarUsuario div #labelcorreo{/*afecta el nombre y apellido*/
+   	font-size: .9rem;
+	}
+	.formularioEditarUsuario div #labelCambiarLetra{/*afecta contraseña y habilitar establecimiento*/
+   	font-size: .9rem;
+	}
+	.formularioEditarUsuario div #labelcheckbox{/*afecta el nombre y apellido*/
+   	font-size: .9rem;
+	}
+	/*achicar letra y otras a contenedor Doctores*/
+	#contenerodrTableDatosDoctor{
+	max-height: 80%;/*scroll*/
+	overflow-x: auto;
+    }
+	table.tablaDoctores tr#subtituloTablaDoctores td{
+		font-size: .8rem;
+	}
+	#columEspecialidad,#columNombre,#columApellido{
+		font-size: .8rem;
+	}
+	.tablaDoctores tr#subtituloTablaDoctores td button{/*add doc*/
+		background-color: transparent;
+		border: none;
+	}
+	.tablaDoctores tr#subtituloTablaDoctores td button img{/*icon add doc*/
+		width: 29px;
+		height: 35px;
+	}
+	.tablaDoctores tr td #buttonModificar img{/*icon modificar*/
+	width: 29px;
+   }
+	tr td #buttonModificar{/*boton modificar*/
+	margin-right: 5px; 
+	margin-left: 0px;
+	margin-top: 5px;
+	margin-bottom: 3px;
+    }
+   .tablaDoctores tr td #buttoneliminar img{/*icon eliminar*/
+	width: 29px;
+   }
+    tr td #buttoneliminar{/*boton eliminarr*/
+	margin-right: 0px; 
+	margin-left: 5px;
+	margin-top: 5px;
+	margin-bottom: 3px;
+    }
+    tr td #buttonEstado{
+    	border: none;
+    	border-radius: 10px;
+	margin: 5px 0;
+    }
+    tr td#tdOjoAbilitarDesabilitar #buttonEstado img{
+	width: 33px;
+	height: 31px;
+    }
+    tr td#tdOjoAbilitarDesabilitar{
+    	display: flex;
+    	justify-content: center;
+    }
+	/*achicar letra contenedor principal, de Menu Principal 'especialidd, doc, establecimeito'*/
+	table #tbody td button#afecta1{
+		display: block;
+		*line-height: 12px;
+	}
+	#mostrarMenu table.tablePrincipal #tbody td {
+		padding: 0 1px;
+	}
+	/*achicar letra contenedor leyenda*/
+	details summary{
+		font-size: .92rem;
+	}
+	details div{
+		font-size: .75rem;
+	}
+	details #rojoo{
+	line-height:30px;
+   }
+   details #azull{
+	line-height:30px;
+   }
+   /*achicar letra contenedor Establecimeinto de salud */
+   .tableEstablecimientoSalud tr th{
+  	font-size: .8rem;
+   }
+   .tableEstablecimientoSalud tr td button img{/*clase de la tabla*/
+	width: 29px;
+   }
+    /*achicar letra contenedor Especialidades */
+    .tableEspecialidades label#labelEspecialidadesContenedor {
+    font-size: .9rem;
+    }
+    #subtituloEspecialidades td{
+    	font-size: .95rem;
+    }
+    .especialidadesNoRegistradas label{
+    	font-size: .9rem;
+    }
+    #subtituloEspecialidadesNoRegistradas{
+    	font-size: .95rem;
+    }
+    	 #mostrarMenu footer{
+  		font-size: .6rem;
+  	}
+  	/*modal editar doctor*/
+  	.bodyModal H1{
+  		font-size: .88rem;
+  	}
+  	#nomApellidoModalEditarDoc #labelNombre,#nomApellidoModalEditarDoc #labelApellido{
+  		font-size: .9rem;
+  	}
+  	#especialidadModalEditDoc #labelEspecialidad{
+  		font-size: .9rem;
+  	}
+  	#edadColegioaturaPrecioEditarDoc{
+  		font-size: .9rem;
+  	}
+  	#labelDescripcionTipoAtencionEditDoc,#labelHorarioDeAtencionEditDoc{
+  		font-size: .9rem;
+  	}
+  	/*modal AGREGAR DOCTOR*/
+  	.bodyModalAgregarDoctor H1{
+  		font-size: .88rem;
+  	}
+  	#nomApellidoModalAddDoc #labelNombre,#nomApellidoModalAddDoc #labelApellido{
+  		font-size: .9rem;
+  	}
+  	.bodyModalAgregarDoctor #labelEspecialidad{
+  		font-size: .9rem;
+  	}
+  	#edadColegioaturaPrecioAddDoc{
+  		font-size: .9rem;
+  	}
+  	 #labelDescripcionTipoAtencion,  #labelHorarioDeAtencion{
+  		font-size: .9rem;
+  	}
+  }
+  @media screen and (max-width: 409px){
+  	#especialidadModalEditDoc #select{
+  		margin-top: 5px;
+  	}
+  }
+  @media screen and (max-width: 340px){
+  	/*modal editar doc*/
+  	.bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE{/*textarea*/
+    	max-width: 250px;
+    	transition: all 500ms linear;/* lentamente*/
+    }
+    .bodyModal{
+		width: 270px;
+		transition: all 800ms linear;/*se expande lentamente*/		
+	}
+	/*modal agregar doctor*/
+	.bodyModalAgregarDoctor{
+		width: 270px;
+		transition: all 800ms linear;/*se expande lentamente*/
+	}
+	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE{/*textarea*/
+    	max-width: 250px;
+    	transition: all 500ms linear;/* lentamente*/
+    }
+  }
+
+  
