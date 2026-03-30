@@ -13,7 +13,7 @@ if (isset($_POST["codigoEstablecimiento"])) $resulte=mysqli_query($cn,"call sele
    // var_dump($no_seleccionados);
     ?>
     <br>
-    <label id="subtituloEspecialidadesNoRegistradas">Especilaidades no resgistradas</label>
+    <label id="subtituloEspecialidadesNoRegistradas">Especialidades no resgistradas</label>
  <?php 
     while ($rslistar=mysqli_fetch_array($resulte)) {/*lista las especialidades q no estan registradas en el establecimiento de salud*/ 
     ?>
@@ -23,11 +23,8 @@ if (isset($_POST["codigoEstablecimiento"])) $resulte=mysqli_query($cn,"call sele
         <!--</div>-->
     <?php   }?>
         <input type="hidden" id="codigo" value="<?php echo $codigoEstablecimiento; ?>"><br>
-        <button title="Agregar nuevas especialidades seleccionadas" onclick="validarIngresoNuevaEspecialidad(agregar);">
+        <button title="Agregar nuevas especialidades seleccionadas" onclick="validarIngresoNuevaEspecialidad();">
             <img style="width: 35px;" src="icon/boton-agregar.png"/>
         </button>
     <!--<input href="#" type="submit" value="Guardar y seguir">-->
         </form>
-
-
-         <!--<button title="eliminar especialidades desmarcadas" type="" onclick="registrarCambiosEspecialidad(actualizar);"><img style="width: 30px;" class="add" src="https://img.icons8.com/nolan/64/delete-forever.png"/></button>-->

@@ -22,25 +22,29 @@ if (!empty($_POST["numeroColegiatura"])) {  //si ingresa Nº colegiatura
                                                                                     '$_POST[nombre]',
                                                                                     '$_POST[apellido]',
                                                                                     '$_POST[codNuevaEspecialidad]',
-                                                                                    '$_POST[edad]',
+                                                                                    '$_POST[rne]',
                                                                                     '$_POST[numeroColegiatura]',
                                                                                     '$_POST[descripcionAtencion]',
                                                                                     '$_POST[precioConsulta]',
-                                                                                    '$_POST[horarioAtencion]',
+                                                                                    '$_POST[facebook]',
                                                                                     '$_POST[mostraDoc]',
-                                                                                    '$_POST[estadoDoc]')");
+                                                                                    '$_POST[estadoDoc]',
+                                                                                    '$_POST[instagram]',
+                                                                                    '$_POST[telefonContacto]')");
             }else {//echo 'entro a else, esta en editar y se qedo con la misma especialidad x eso ese atributo no se actualizara';
            // echo 'se qedo con la misma especialidd/';
               $resulConMismEspeci = mysqli_query($cn,"call updateDocMismaEspecialidd('$_POST[codDoctor]',
                                                                                     '$_POST[nombre]',
                                                                                     '$_POST[apellido]',
-                                                                                    '$_POST[edad]',
+                                                                                    '$_POST[rne]',
                                                                                     '$_POST[numeroColegiatura]',
                                                                                     '$_POST[descripcionAtencion]',
                                                                                     '$_POST[precioConsulta]',
-                                                                                    '$_POST[horarioAtencion]',
+                                                                                    '$_POST[facebook]',
                                                                                     '$_POST[mostraDoc]',
-                                                                                    '$_POST[estadoDoc]')");
+                                                                                    '$_POST[estadoDoc]',
+                                                                                    '$_POST[instagram]',
+                                                                                    '$_POST[telefonContacto]')");
             }
             $fa=$cn->affected_rows;//filas afectadas
             $cn->next_result();
@@ -59,13 +63,15 @@ if (!empty($_POST["numeroColegiatura"])) {  //si ingresa Nº colegiatura
         if ($nf==0) {
         $resulInsertDoc = mysqli_query($cn,"call insertDoc('$_POST[nombre]',
                                                            '$_POST[apellido]',
-                                                           '$_POST[edad]',
+                                                           '$_POST[rne]',
                                                            '$_POST[numeroColegiatura]',
                                                            '$_POST[descripcionAtencion]',
                                                            '$_POST[precioConsulta]',
-                                                           '$_POST[horarioAtencion]',
+                                                           '$_POST[facebook]',
                                                            '$_POST[codEspecialidad]',
-                                                           '$_POST[codEstablecimientoDoctor]')");
+                                                           '$_POST[codEstablecimientoDoctor]',
+                                                           '$_POST[instagram]',
+                                                           '$_POST[telefonContacto]')");
           $fa=$cn->affected_rows;//filas afectadas
           $cn->next_result();
           if ($fa==1) echo 'Exito, doctor registrado';
@@ -80,26 +86,30 @@ if (!empty($_POST["numeroColegiatura"])) {  //si ingresa Nº colegiatura
                                                                                     '$_POST[nombre]',
                                                                                     '$_POST[apellido]',
                                                                                     '$_POST[codNuevaEspecialidad]',
-                                                                                    '$_POST[edad]',
+                                                                                    '$_POST[rne]',
                                                                                     '$_POST[numeroColegiatura]',
                                                                                     '$_POST[descripcionAtencion]',
                                                                                     '$_POST[precioConsulta]',
-                                                                                    '$_POST[horarioAtencion]',
+                                                                                    '$_POST[facebook]',
                                                                                     '$_POST[mostraDoc]',
-                                                                                    '$_POST[estadoDoc]')");
+                                                                                    '$_POST[estadoDoc]',
+                                                                                    '$_POST[instagram]',
+                                                                                    '$_POST[telefonContacto]')");
              $fa=$cn->affected_rows;//filas afectadas
              $cn->next_result();
             } else {//echo 'entro a else, se qedo con la misma especialidad x eso ese atributo no se actualizara';
                       $resulConMismEspeci = mysqli_query($cn,"call updateDocMismaEspecialidd('$_POST[codDoctor]',
                                                                                     '$_POST[nombre]',
                                                                                     '$_POST[apellido]',
-                                                                                    '$_POST[edad]',
+                                                                                    '$_POST[rne]',
                                                                                     '$_POST[numeroColegiatura]',
                                                                                     '$_POST[descripcionAtencion]',
                                                                                     '$_POST[precioConsulta]',
-                                                                                    '$_POST[horarioAtencion]',
+                                                                                    '$_POST[facebook]',
                                                                                     '$_POST[mostraDoc]',
-                                                                                    '$_POST[estadoDoc]')");
+                                                                                    '$_POST[estadoDoc]',
+                                                                                    '$_POST[instagram]',
+                                                                                    '$_POST[telefonContacto]')");
               $fa=$cn->affected_rows;//filas afectadas
               $cn->next_result();
             }
@@ -109,13 +119,15 @@ if (!empty($_POST["numeroColegiatura"])) {  //si ingresa Nº colegiatura
      } else { //echo 'entro a else , registrar nuevo doctor y no ingresa colegiatura;
              $resulInsertDoc = mysqli_query($cn,"call insertDoc('$_POST[nombre]',
                                                            '$_POST[apellido]',
-                                                           '$_POST[edad]',
+                                                           '$_POST[rne]',
                                                            '$_POST[numeroColegiatura]',
                                                            '$_POST[descripcionAtencion]',
                                                            '$_POST[precioConsulta]',
-                                                           '$_POST[horarioAtencion]',
+                                                           '$_POST[facebook]',
                                                            '$_POST[codEspecialidad]',
-                                                           '$_POST[codEstablecimientoDoctor]')");
+                                                           '$_POST[codEstablecimientoDoctor]',
+                                                           '$_POST[instagram]',
+                                                           '$_POST[telefonContacto]')");
         $fa=$cn->affected_rows;//filas afectadas
         $cn->next_result();
         if ($fa==1) echo 'Exito, doctor registrado';

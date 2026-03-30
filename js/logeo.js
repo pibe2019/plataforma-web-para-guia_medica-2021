@@ -1,6 +1,6 @@
 function validarIngresoU(logeo){
-    vali=validarInputs();
-    if(vali==true){
+    var vali=validarInputs();
+    if(vali){
      comprovarusuario();
     //enviar2(contenedor);
   }
@@ -13,7 +13,10 @@ function comprovarusuario(){
 		password:password
 	},function (data){
 		if (data==0) {
-			alert("correo o password incorrecto");
+			swal({
+      	    text:"correo o password incorrecto",
+      	    icon:"error",
+            });
 		}else{
 			$("#conteneUsuario").html(data);
 		}
@@ -29,7 +32,7 @@ function validarInputs(){//el identificador de los inputs son los 'id'
 	 ok=true;
 
 	if (email=="") {
-		mensj+="falta ingresar correo electronico \n"
+		mensj+="correo electronico requerido\n"
 		ok=false;
 	}else{
 		if (!expresion.test(email)) {
@@ -38,11 +41,15 @@ function validarInputs(){//el identificador de los inputs son los 'id'
 	}
 	}
 	if (password=="") {
-		mensj+="falta ingresar password \n"
+		mensj+="password requerido \n"
 		ok=false;
 	}
-	 if (ok==false) {
-      alert(mensj);
+	 if (!ok) {
+      //alert(mensj);
+      swal({
+      	text:mensj,
+      	icon:"warning",
+      });
     }
     return ok;
 }
@@ -50,6 +57,8 @@ function validarInputs(){//el identificador de los inputs son los 'id'
 function entroUsuario(){
 	location.href="adminEstablecimientoSalud.php";
 }
+/*
+https://sweetalert.js.org/guides/ */
 
 
 

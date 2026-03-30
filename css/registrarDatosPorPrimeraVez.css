@@ -109,6 +109,14 @@
 .contenedorAddDoctorPrimeraVez form .inputt:hover{
 	background-color: #D2E6E9;
 }
+@media screen and (max-width: 540px){
+	.modal-containerImagen.active img#img1{
+	transform: scale(2, 2);
+}
+.modal-containerImagen.active img#fotoid{
+	transform: scale(2, 2);
+}
+}
 @media screen and (max-width: 466px){
 	/*CONTENEDOR INGRESAR DATOS DE ESTABLECIMIENTO*/
 	.contenedorRegistroDatosPrimeraVez form{

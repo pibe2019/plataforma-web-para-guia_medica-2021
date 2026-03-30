@@ -28,7 +28,7 @@ if ($virgen == 'no') {
 ?>
 <?php if ($validado == 1) {
 include('sesionesAdmin.php'); 	
-$sqlEstablecimiento="SELECT e.codigoEstablecimiento, e.nombreEstablecimiento, e.codigoUsuarioRepresentante, r.nombreRe, r.apellidoRe from establecimientodesalud as e join representante as r on r.idrepresentante= e.codigoUsuarioRepresentante";
+$sqlEstablecimiento="SELECT e.codigoEstablecimiento, e.nombreEstablecimiento, e.codigoRe, e.mostrarEstablecimiento, r.nombreRe, r.apellidoRe, r.estadoRe from establecimientodesalud as e join representante as r on r.codigoRe= e.codigoRe";
 $resultEsta=mysqli_query($cn,$sqlEstablecimiento);
 ?>
 <!--<div id="mostraModelDoctor" class="modalDoc"></div>--><!--antes agregarDoc-->
@@ -63,7 +63,7 @@ $resultEsta=mysqli_query($cn,$sqlEstablecimiento);
     <option value="establecimientoRepresentante">mostrar Establecimientos con su Representante</option>
 </select>
 <div id="busqueda">
-<table border="2">
+<table border="0" cellspacing="5">
     <tr>
     	<th></th>
 		<th>Nombre Establecimientos</th>
@@ -73,13 +73,21 @@ $resultEsta=mysqli_query($cn,$sqlEstablecimiento);
 	
 	<tr>
 		<td>
-			<button  title="clic para editar, eliminar o agregar doctores y especialidades al establecimiento.." onclick="menuEstablecimiento( <?php echo $reEstablecimientos['codigoEstablecimiento']?>,'<?php echo $reEstablecimientos['nombreEstablecimiento']?>');">Administrar&nbsp</button>
+			<button  title="clic para editar, eliminar o agregar doctores y especialidades al establecimiento.." onclick="menuEstablecimiento( <?php echo $reEstablecimientos['codigoEstablecimiento']?>,'<?php echo $reEstablecimientos['nombreEstablecimiento']?>');">Administrar&nbsp;</button>
 		</td>
         <td>
-        	<button  title="clic para entrar.." onclick="gestionarEstablecimiento(<?php echo $reEstablecimientos['codigoEstablecimiento']?>);"><?php echo $reEstablecimientos['nombreEstablecimiento']?>&nbsp</button>
+        	<?php if($reEstablecimientos['mostrarEstablecimiento']=='s'){?>
+        	<button style="color: #00AAFF;"  title="clic para entrar.." onclick="gestionarEstablecimiento(<?php echo $reEstablecimientos['codigoEstablecimiento']?>);"><?php echo $reEstablecimientos['nombreEstablecimiento']?>&nbsp;</button>
+        <?php }else{?>
+        	<button style="color: #FE8A71;"  title="clic para entrar.." onclick="gestionarEstablecimiento(<?php echo $reEstablecimientos['codigoEstablecimiento']?>);"><?php echo $reEstablecimientos['nombreEstablecimiento']?>&nbsp;</button>
+        <?php }?>
         </td>
         <td>
-        	<button title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $reEstablecimientos['codigoUsuarioRepresentante']?>,'mostraEditarRepresentante','rce');"><?php echo $reEstablecimientos['apellidoRe']?>&nbsp<?php echo $reEstablecimientos['nombreRe']?></button>
+        	<?php if($reEstablecimientos['estadoRe']=='a'){?>
+        	<button style="color: #00AAFF;" title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $reEstablecimientos['codigoRe']?>,'mostraEditarRepresentante','rce');"><?php echo $reEstablecimientos['apellidoRe']?>&nbsp<?php echo $reEstablecimientos['nombreRe']?></button>
+        	<?php }else{?>
+        		<button style="color:#FE8A71;" title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $reEstablecimientos['codigoRe']?>,'mostraEditarRepresentante','rce');"><?php echo $reEstablecimientos['apellidoRe']?>&nbsp<?php echo $reEstablecimientos['nombreRe']?></button>
+        <?php }?>
         </td>
 	</tr>
 <?php } ?>

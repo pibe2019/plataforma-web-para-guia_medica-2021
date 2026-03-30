@@ -16,12 +16,12 @@ SESSION_START();
            // $cn->next_result();
             $sql=mysqli_query($cn,"call deletEstablecimientoDeSaludEspecialidades('$_SESSION[codEstablecimientoAdmin]','$value')");
               $fa=$cn->affected_rows;//filas afectadas
-              if ($fa==1) $contadorElimin++;
-        }else $contador++;
+              if ($fa==1) {$contadorElimin++;}
+        }else {$contador++;}
        }
         if ($contador>0 && $contadorElimin==0) {echo 9;}
-        if ($contadorElimin>=1 && $contador>=1) echo 5;
-        if ($contadorElimin>=1 && $contador==0) echo 3;
+        if ($contadorElimin>=1 && $contador>=1) {echo 5;}
+        if ($contadorElimin>=1 && $contador==0) {echo 3;}
      }
      $cn->close();//ciera la coneccion
 	?>

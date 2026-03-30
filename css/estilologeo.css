@@ -1,7 +1,8 @@
 /*VISTA PRINCIPAL INDEX CON BARRA SUPERIOR DE MENU*/
 body{
-	background: url("https://fondosmil.com/fondo/6731.jpg") no-repeat center center fixed;
+	*background: url("https://fondosmil.com/fondo/6731.jpg") no-repeat center center fixed;
     *background: blue;
+    background:url(../imagenes/medicina.jpg)no-repeat center center fixed;
     font-family: Arial, Helvetica, sans-serif;
     *border: 1px solid red;
     *background-position:50% 50%;
@@ -19,7 +20,6 @@ body{
 	line-height: 50px;
 }
 #contenedorUsuario{ 
-	margin-top:30px;
 	width: 60%;
 	margin: 3% auto;
 	text-align: center; 

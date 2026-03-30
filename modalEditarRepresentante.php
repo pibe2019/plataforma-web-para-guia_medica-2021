@@ -4,7 +4,7 @@ $cn= conectarse();
 $mostrar='no';
 $q=$_POST["q"];//para la condicion si es representante con o sin establecimiento rce - rse o (nuevo representante 'n')
 if ($q != 'n') {
-if(isset($_POST["codRepresentante"])) {
+if($q=='rce' &&  isset($_POST["codRepresentante"])) {//con establecimiento
 $respuesta=mysqli_query($cn,"call mostrarRepresentante('$_POST[codRepresentante]') ");
 $nf=$respuesta->num_rows;//cuenta el numero de filas
 $reAdmin=mysqli_fetch_array($respuesta);
@@ -12,6 +12,18 @@ if ($nf==1) {
 	$mostrar='si';
 }
 }
+
+if($q=='rse' && isset($_POST["codRepresentante"])) {//sin establecimiento
+$respuesta=mysqli_query($cn,"call seleccionarRepresentante('$_POST[codRepresentante]') ");
+$nf=$respuesta->num_rows;//cuenta el numero de filas
+$reAdmin=mysqli_fetch_array($respuesta);
+if ($nf==1) {
+	$mostrar='si';
+}
+}
+
+
+
 }
 ////($cn,"call listado") para llamar a un procedimiento almacenado y si es con parametros "call agregar('$_post[dni]','$_post[nombres]')"
 //if(isset($_POST["dni"])) tambien se puede mas rapido
@@ -33,9 +45,9 @@ if ($nf==1) {
 <?php if ($mostrar=='si'){ ?>
 <div class="editarRepresentanteModal">
 	<form>
-	<h1>Actualizar Datos del Representante</h1><br>
+	<h1>Actualizar Datos del Representante CE</h1><br>
 	<label>Codigo</label>
-	<input disabled id="cod" value="<?php echo $reAdmin["idrepresentante"]?>"><br>
+	<input disabled id="cod" value="<?php echo $reAdmin["codigoRe"]?>"><br>
 	<label>Nombres</label>
 	<input type="text" id="nombre" value="<?php echo $reAdmin["nombreRe"]?>" maxlength="30" onKeyPress="return soloLetras(event)"><br>
 	<label>Apellidos</label>
@@ -46,6 +58,29 @@ if ($nf==1) {
 	<input type="text" id="correo" value="<?php echo $reAdmin["correoRe"]?>" maxlength="50"><br>
 	<label>Contraseña</label>
 	<input type="email" id="pass" value="<?php echo $reAdmin["passwordRe"]?>" maxlength="50"><br>
+
+	<?php if(isset($reAdmin["mostrarEstablecimiento"])){ ?>
+	<div class="label6">
+    <label id="labelCambiarLetra">Habilitar que el establecimiento se muestre al publico&nbsp;&nbsp;</label>
+    <?php
+    
+    $mostrar=$reAdmin["mostrarEstablecimiento"];
+    if ($mostrar == 's') { ?>
+    <select id='mostrar'style="cursor: pointer">
+    	<option value="s">SI</option>
+        <option value="n">NO</option>
+    </select><br>
+    <?php } else{ ?>
+    	<select id='mostrar' style="cursor: pointer">
+    	<option value="n">NO</option>
+    <option value="s">SI</option>
+    </select>
+    <?php } ?>
+    </div>
+    <?php } ?>
+
+
+
 	<label>Estado 'a' habilitado, 'd' desabilitado</label>
 	<input type="text" id="estado" value="<?php echo $reAdmin["estadoRe"]?>" maxlength="1" onKeyPress="return unaLetra(event)"><br>
 	<label>Tipo 'a' admin, 'u' usuario representante</label>

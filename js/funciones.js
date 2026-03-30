@@ -130,7 +130,10 @@ function validarIngresoAdministrador(){
 		dni      : dni
 	},function(data){
 		if (data == 0) {
-			alert('datos ingresados incorrectos...');
+			      swal({
+      	    text:"datos ingresados incorrectos...",
+      	    icon:"error",
+            });
 			//no ingreso
 		}else{
 			localStorage.setItem('variableVerificacionEntro','4');
@@ -150,11 +153,11 @@ function validarInputAdmi(){
 	 ok=true;
 
 	if (correo=="") {
-		mensj+="falta ingresar correo \n"
+		mensj+="correo requerido \n"
 		ok=false;
 	}else{
 		if (!expresion.test(correo)) {
-		mensj +="CORREO no es valido \n"
+		mensj +="correo no es valido \n"
 		ok=false;
 	}
 	}
@@ -167,7 +170,11 @@ function validarInputAdmi(){
 		ok=false;
 	}
 	 if (ok==false) {
-      alert(mensj);
+      //alert(mensj);
+      swal({
+      	text:mensj,
+      	icon:"warning",
+      });
     }
     return ok;
 }
@@ -236,14 +243,16 @@ function adminUpdateRepresentante(accion,condicion){
 	}
 	if (accion == 'a' || accion == 'e' ) {
 		if (validarImputRepresentanteAdmin('ae')) {
-	var codRepresentante = $('#cod').val().trim();
+	var codRepresentante = $('#cod').val();
 	var nombre           = $('#nombre').val().trim();
 	var apellido         = $('#apellido').val().trim();
 	var dni              = $('#dni').val().trim();
 	var correo           = $('#correo').val().trim();
 	var pass             = $('#pass').val().trim();	
 	var estado           = $('#estado').val().trim();
+	var mostrarEstable   = $('#mostrar').val();
 	var tipo             = $('#tipo').val().trim();
+	
 	$.post("modificarRepresentanteBd.php",{
 		accion     : accion,
 		codRepresentante : codRepresentante,
@@ -253,7 +262,9 @@ function adminUpdateRepresentante(accion,condicion){
 		correo     : correo,
 		pass       : pass,
 		estado     : estado,
-		tipo       : tipo
+		tipo       : tipo,
+		mostrarEstable : mostrarEstable,
+		condicion  : condicion
 	},function(data){
 		if (data == 2) alert("datos actualizados");
 		if (data == 1) alert("representante eliminado");
@@ -262,11 +273,12 @@ function adminUpdateRepresentante(accion,condicion){
 		if (data == 6) alert("Problemas, DNI ya existe en otro representante");
 		if (data == 2 || data == 1 || data== 0) {
 			if (condicion == 'rce') {//muestra la vista de representantes con establecimientos
+				//alert('entro rce');
 					mostraVistaPrincipal();
-            }else{//muestra la vista representantes sin establecimientos
-			 $('#mostraEditarRepresentante').fadeOut();	
-			 $.post("mostrarRepresentantesSinEstablecimiento.php",{},function(data){
-			 $("#busqueda").html(data);
+          }else{//muestra la vista representantes sin establecimientos
+			      $('#mostraEditarRepresentante').fadeOut();	
+			      $.post("mostrarRepresentantesSinEstablecimiento.php",{},function(data){
+			      $("#busqueda").html(data);
 		});
 }			
 		}//if
@@ -362,6 +374,7 @@ function validarImputRepresentanteAdmin(condicion){
     return ok;
 }
 ////////////////////////////////REGISTRAR ESTABLECIMIENTO DE SALUD//////////////////////////
+//ADMINISTRADOR
 function adminRegistrarEstablecimiento(codRepresentante){
 	$('#mostraEditarRepresentante').slideDown("slow");
 	$.post("modalAdminAgregarEstablecimiento.php",{
@@ -372,20 +385,57 @@ function adminRegistrarEstablecimiento(codRepresentante){
 }
 function adminRegistraEstablecimientoSalud(codRepresentante){
 	if (validarInputsRegistrarEstablecimientoSalud('r')) {
+		var formData=new FormData();
+		formData.append('codRepresentante',codRepresentante);
 	var nombre    =$('#nombre').val().trim();
+	formData.append('nombre',nombre);
 	var tipo      =$('#tipo').val().trim();
+	formData.append('tipo',tipo);
 	var direccion =$('#direccion').val().trim();
+	formData.append('direccion',direccion);
 	var longitud  =$('#longitud').val().trim();
+	formData.append('longitud',longitud);
 	var latitud   =$('#latitud').val().trim();
+	formData.append('latitud',latitud);
 	var direccionWeb =$('#direccionWeb').val().trim();
+	formData.append('direccionWeb',direccionWeb);
 	var fb           =$('#fb').val().trim();
+	formData.append('fb',fb);
 	var numeroAtencion   =$('#numeroAtencion').val().trim();
+	formData.append('numeroAtencion',numeroAtencion);
 	var whatssap     =$('#whatssap').val().trim();
+	formData.append('whatssap',whatssap);
     var email        =$('#correoInstitucional').val().trim();
+    formData.append('email',email);
 	var numeroEmergencia =$('#numeroEmergencia').val().trim();
+	formData.append('numeroEmergencia',numeroEmergencia);
 	var licenciaFuncionamiento =$('#licenciaFuncionamiento').val().trim();
+	formData.append('licenciaFuncionamiento',licenciaFuncionamiento);
 	var descripcionServicios   =$('#descripcionServicios').val().trim();
-	$.post("modalAdminAgregarEstablecimientoBd.php",{//agregar, eliminar y actualizar establecimiento
+	formData.append('descripcionServicios',descripcionServicios);
+	var files   =$('#imagener')[0].files[0];
+  formData.append('filer',files);
+  $.ajax({
+	url:'modalAdminAgregarEstablecimientoBd.php',
+	type: 'post',
+  data: formData,
+  contentType: false,
+  processData: false
+}).done(function(data){
+	//alert('respuesta respinse:'+data);	
+	if (data == 1)alert('exito, ahora en la seccion establecimiento con representante podra agregar las especialidades y doctores');
+			else alert('Error, no se puedo registrar');
+			$('#mostraEditarRepresentante').fadeOut();	
+			 $.post("mostrarRepresentantesSinEstablecimiento.php",{},function(data){
+			 $("#busqueda").html(data);
+		});
+});
+
+
+
+
+
+	/*$.post("modalAdminAgregarEstablecimientoBd.php",{//agregar, eliminar y actualizar establecimiento
 		codRepresentante     : codRepresentante,
 		nombre               : nombre,
 		tipo                 : tipo,
@@ -407,8 +457,24 @@ function adminRegistraEstablecimientoSalud(codRepresentante){
 			 $.post("mostrarRepresentantesSinEstablecimiento.php",{},function(data){
 			 $("#busqueda").html(data);
 		});
-});
+});*/
 } }
+    /*EXTRAER EL ANCHO Y ALTO DE LA IMAGEN para la condicion de formato orisontal*/
+var _URL = window.URL || window.webkitURL;
+var ancho=0;
+var alto=0;
+function displayPreview(files) {
+   var file = files[0];  
+   var img = new Image();
+   //var sizeKB = file.size / 1024;
+   img.onload = function() {
+   	ancho=img.width;
+   	alto=img.height;
+      //$('#imagenPrevia').append(img);
+      //alert("Size: " + sizeKB + "KB\nWidth: " + img.width + "\nHeight: " + img.height);
+   }
+   img.src = _URL.createObjectURL(file);
+}
 function validarInputsRegistrarEstablecimientoSalud(accion){
 	var nombre    =$('#nombre').val().trim();
 	var tipo      =$('#tipo').val().trim();
@@ -424,7 +490,7 @@ function validarInputsRegistrarEstablecimientoSalud(accion){
 	var licenciaFuncionamiento =$('#licenciaFuncionamiento').val().trim();
 	var descripcionServicios   =$('#descripcionServicios').val().trim();
 	var expresion= /\w+@\w+\.+[a-z]/;
-	var expresionLetras = /^[A-Z áéíóúÁÉÍÓÚ\u00D1\u00F1]+$/i;//acepta 'ñ'
+	var expresionLetras = /^[A-Z áéíóúÁÉÍÓÚ\u00D1\u00F1\u002E]+$/i;//acepta 'ñ'
 	var mensj="\n";
 	 ok=true;
 	if (!expresionLetras.test(nombre)) {
@@ -482,6 +548,10 @@ function validarInputsRegistrarEstablecimientoSalud(accion){
 		mensj+="falta ingresar descripcion de servicios \n"
 		ok=false;
 	}
+		if(ancho<alto){
+		mensj+="seleccione una imagen rectangular \n"
+		ok=false;
+	}
 	if (accion=='a') {
 		var estado          =$('#estado').val().trim();
 	    var mostrarEstable  =$('#mostrarEstable').val().trim();
@@ -509,25 +579,71 @@ function habilitarInputsEditarEstablecimiento(id){
     	$("."+id).removeAttr("disabled");
     }
     }
+
 function modalAdminActualizarEstablecimiento(){
 	if (validarInputsRegistrarEstablecimientoSalud('a')){	
+		var formData=new FormData();
 	var codEstablecimiento    =$('#codEstablecimient').val().trim();
+	formData.append('codEstablecimiento',codEstablecimiento);
 	var nombre    =$('#nombre').val().trim();
+	formData.append('nombre',nombre);
 	var tipo      =$('#tipo').val().trim();
+	formData.append('tipo',tipo);
 	var direccion =$('#direccion').val().trim();
+	formData.append('direccion',direccion);
 	var longitud  =$('#longitud').val().trim();
+	formData.append('longitud',longitud);
 	var latitud   =$('#latitud').val().trim();
+	formData.append('latitud',latitud);
 	var direccionWeb =$('#direccionWeb').val().trim();
+	formData.append('direccionWeb',direccionWeb);
 	var fb           =$('#fb').val().trim();
+	formData.append('fb',fb);
 	var numeroAtencion   =$('#numeroAtencion').val().trim();
+	formData.append('numeroAtencion',numeroAtencion);
 	var whatssap     =$('#whatssap').val().trim();
+	formData.append('whatssap',whatssap);
     var email        =$('#correoInstitucional').val().trim();
+    formData.append('email',email);
 	var numeroEmergencia =$('#numeroEmergencia').val().trim();
+	formData.append('numeroEmergencia',numeroEmergencia);
 	var licenciaFuncionamiento =$('#licenciaFuncionamiento').val().trim();
+	formData.append('licenciaFuncionamiento',licenciaFuncionamiento);
 	var descripcionServicios   =$('#descripcionServicios').val().trim();
+	formData.append('descripcionServicios',descripcionServicios);
 	var estado          =$('#estado').val().trim();
+	formData.append('estado',estado);
 	var mostrarEstable  =$('#mostrarEstable').val().trim();
-	$.post("modalAdminAgregarEstablecimientoBd.php",{//agregar, eliminar y actualizar establecimiento
+	formData.append('mostrarEstable',mostrarEstable);
+	var files   =$('#imagene')[0].files[0];
+	formData.append('file',files);
+	formData.append('actualizar','actualizar');
+
+	$.ajax({//agregar, eliminar y actualizar establecimiento
+	url:'modalAdminAgregarEstablecimientoBd.php',
+	type: 'post',
+  data: formData,
+  contentType: false,
+  processData: false
+}).done(function(data){
+	//alert('respuesta respinse:'+data);	
+	if (data == 10)alert('Error, no se pudo actualizar los datos');
+		if (data ==0){
+			cerrarModalEstablecimiento();
+		}
+		if (data == 1){
+			alert('exito, datos actualizados');
+			cerrarModalEstablecimiento();
+			 mostraVistaPrincipal();
+			}
+});
+
+
+
+
+
+
+	/*$.post("modalAdminAgregarEstablecimientoBd.php",{//agregar, eliminar y actualizar establecimiento
 		actualizar           : 'actualizar',
 		codEstablecimiento   : codEstablecimiento,
 		nombre               : nombre,
@@ -555,7 +671,7 @@ function modalAdminActualizarEstablecimiento(){
 			cerrarModalEstablecimiento();
 			 mostraVistaPrincipal();
 			}
-	});
+	});*/
 	}
 }
 
@@ -623,6 +739,52 @@ function validarIngresoNuevaEspecialidad(agregar){
 	        alert("no selecciono especialidades BYE!!");
 	        $.post(urlmenu,{},function(data){$("#detalleMenuED").html(data);});
 }
+	})
+}
+//modal tipo de servicio de especialidad precencial , teleconsulta
+function editarTipoAtenciEspecialiddAdmin(codESEspecialidd,nombreService){
+	$('#mostraEditarTipoServicioEspecialiddAdmin').slideDown("slow");//aparece el model de arriba hacia abajo
+	$("#codigoESEAdmin").val(codESEspecialidd);
+	$("#tipoServiceEspecialidadMedicaAdmin").val(nombreService);
+}
+//modal
+function cancelarTipoServiceEspecialidadAdmin(){
+	$('.agregarDocAdmin').fadeOut();//modal agregar doctor
+}
+//modal guardar
+function guardarTipoServiceEspecialidadAdmin(){
+	var codigoESE = $('#codigoESEAdmin').val();
+	var tipeServiceEse = $('#tipoServiceEspecialidadMedicaAdmin').val();
+	$.post("actualizarTipoServiceEspecialidad.php",{
+    	codigoESE       : codigoESE,
+	    tipeServiceEse  : tipeServiceEse
+	},function (data){
+		if (data==11){
+			swal({
+				text:"Actualizado",
+				icon:"success",
+			})
+.then((value) => {
+	cagarOpcionUrlAdmin('mostrarAdminDatosEspecialidades.php');
+  //location.reload();
+});
+		}else if(data==0){
+			swal({
+      	text:"No hubo cambios",
+      }).then((value)=>{
+      	$('.agregarDocAdmin').fadeOut();//modal agregar doctor
+      });
+			
+		}else{
+			swal({
+      	text:"no se pudo actualizar, si el problema persiste comuniquese con el Admin",
+      	icon:"error",
+      }).then((value)=>{
+      	$('.agregarDocAdmin').fadeOut();//modal agregar doctor
+      });
+
+		}
+		
 	})
 }
 //eliminar especialidades desmarcadas////
@@ -734,16 +896,21 @@ function registraAdminCambioONuevoDoctor(){
 	///VA en agregar nuevo doctor
 	var codEstablecimientoDoctor= $('#codEstablecimiento').val();	
 	var codEspecialidadDoctor= $('#especialidad').val();	
-	var nombre               = $('#nombre').val().trim();
+	var nombre               = $('#nombreAdminDocGestion').val().trim();
 	var apellido             = $('#apellido').val().trim();
-	var edad                 = $('#edad').val().trim();
+	var edad                 = $('#edad').val().trim();//se cambio a rne,regist.naciona.especialista
 	var numColegiatura       =$('#numColegiatura').val().trim();
 	var descripcionAtencion  =$('#descripcionAtencion').val().trim();
 	var precioConsulta       =$('#precio').val().trim();
-	var horarioAtencion      =$('#horario').val().trim();
+	var horarioAtencion      =$('#horario').val().trim();//se cambio a dir de facebook
+
+	var instagram            =$('#instagram').val().trim();
+	var telefonContacto      =$('#telefonContacto').val().trim();
+
 	if (codigoLocalStorageCodigoNuevaEspecialidad != null) {
 		var codNuevaEspecialidadDoctorE = codigoLocalStorageCodigoNuevaEspecialidad;
 		var selectEspecialidad = 'si';
+		localStorage.removeItem('codigo adminNuevaEspecialidad');
 	}else var selectEspecialidad = 'no';
 	if(validarAdminInputsDoctorAgregarOActualizar()){
 		$.post("updateAdminDoctorOAgregarNuevoDoctorBd.php",{
@@ -754,13 +921,15 @@ function registraAdminCambioONuevoDoctor(){
     diferencia                : diferencias,
     selectEspecialidad  : selectEspecialidad,
     codEspecialidad     : codEspecialidadDoctor,
-	nombre              : nombre,
+	  nombre              : nombre,
     apellido            : apellido,
-    edad                : edad,
+    rne                 : edad,
     numeroColegiatura   : numColegiatura,
     descripcionAtencion : descripcionAtencion,
     precioConsulta      : precioConsulta,
-    horarioAtencion     : horarioAtencion,
+    facebook            : horarioAtencion,
+    instagram           : instagram,
+    telefonContacto     : telefonContacto,
     codNuevaEspecialidad      : codNuevaEspecialidadDoctorE
 	},function (data){
 		if (data != 0) {
@@ -774,18 +943,20 @@ function registraAdminCambioONuevoDoctor(){
 //
 function validarAdminInputsDoctorAgregarOActualizar(){
 	var especialidad  = $('#especialidad').val();	
-	var nombre    = $('#nombre').val().trim();
+	var nombre    = $('#nombreAdminDocGestion').val().trim();
 	var apellido  = $('#apellido').val().trim();
 	var edad      = $('#edad').val().trim();
 	var numColegiatura   =$('#numColegiatura').val().trim();
 	var descripcionAtencion =$('#descripcionAtencion').val().trim();
 	var precioConsulta      =$('#precio').val().trim();
-	var horarioAtencion   =$('#horario').val().trim();
+	var horarioAtencion     =$('#horario').val().trim();//se cambio x dir d facebook
+	var telefonContacto     =$('#telefonContacto').val().trim();
 	    var estadoDoc  =$('#estadoDoc').val();
-	    var mostraDoc =$('#mostraDoc').val();
+	    var mostraDoc  =$('#mostraDoc').val();
 	    // Si queremos agregar letras acentuadas y/o letra ñ debemos usar
           // codigos de Unicode (ejemplo: Ñ: \u00D1  ñ: \u00F1)
-	var expresion = /^[A-Z áéíóúÁÉÍÓÚ\u00D1\u00F1]+$/i;//acepta 'ñ'
+	var expresion = /^[A-Z .áéíóúÁÉÍÓÚ\u00D1\u00F1]+$/i;//acepta 'ñ'
+	var expresionNumeross=/^[0-9]+$/;
 	var mensj="\n";
 	 ok=true;		
 	if (estadoDoc!=null) {//significa q esta en el formulario editar doctor
@@ -810,10 +981,12 @@ function validarAdminInputsDoctorAgregarOActualizar(){
 		mensj +="apellido no es valido \n"
 		ok=false;
 	}
-		if (edad < 20) {
-			mensj+="verifique la edad \n"
+	if (edad){//se cambio x rne
+		if (edad < 200 || edad > 90000) {
+			mensj+="el RNE no esta dentro del rango válido (200 - 90000) \n"
 		    ok=false;
 		}
+	}
 	if (numColegiatura) {
         if (numColegiatura < 200 || numColegiatura > 90000) {
 			mensj+="de tener Nº colegiatura, se acepta desde 200 y hata 90000 \n"
@@ -824,14 +997,14 @@ function validarAdminInputsDoctorAgregarOActualizar(){
 		mensj+="ingresar descripcion de atencion que brinda \n"
 		ok=false;
 	}
-	if (precioConsulta=="") {
+	/*if (precioConsulta=="") {
 		mensj+="ingresar el precio de la consulta \n"
 		ok=false;
-	}
-	if (horarioAtencion=="") {
+	}*/
+	/*if (horarioAtencion=="") {
 		mensj+="ingrese el horario de atencion \n"
 		ok=false;
-	}
+	}*/
 }
 	 if (ok==false) {
       alert(mensj);
@@ -842,6 +1015,8 @@ function validarAdminInputsDoctorAgregarOActualizar(){
 function mostraVistaPrincipal(){
 	localStorage.removeItem('contenedorEspecialidades');//elimina el dato de los contenedores para volver a mostrar la vista principal aunq se actualice
 	 $.post("mostrarContenedorEstablecimientosSinActualizarBarraLateran.php",{},function(data){
+	 	//alert(data);
+	 	$('#mostraEditarRepresentante').fadeOut();//para q se cierre el modal de editar doctor
 	    $("#verEspecialidades").html(data);
 	});	
 	/*
@@ -883,7 +1058,9 @@ function gestionarAdminEspecialidad(cod,nomb,estado,accion){
 			codEspecialidad : cod,
 			accion          : accion
 		},function(data){
-			if (data==1){ alert('Exito, especialidad eliminada');
+			//alert(data);
+			if (data==5){alert('la especialidad cuenta con medicos registrados,no se puede eliminar');
+		}else if (data==1){ alert('Exito, especialidad eliminada');
 		       gestionaEspecialidades();//para q se vuelva a mostrar el contenedor de especialidades
 		   }else if(data==2){ 
 		   	   alert('error,no se pudo eliminar');
@@ -944,6 +1121,3 @@ function inputAdminEspecialidad(accion){
     return ok;
     }
 }
-
-
-

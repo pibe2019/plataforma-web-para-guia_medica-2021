@@ -2,7 +2,7 @@
 session_start();
 include('conexion.php');
 $cn= conectarse();
-$sql="SELECT r.nombreRe, r.apellidoRe,r.idrepresentante FROM establecimientodesalud as e RIGHT JOIN representante as r ON r.idrepresentante=e.codigoUsuarioRepresentante WHERE e.codigoUsuarioRepresentante is null AND r.tipoRe='u' ";
+$sql="SELECT r.nombreRe, r.apellidoRe,r.codigoRe FROM establecimientodesalud as e RIGHT JOIN representante as r ON r.codigoRe=e.codigoRe WHERE e.codigoRe is null AND r.tipoRe='u' ";
 $result=mysqli_query($cn,$sql);
 $nf=$result->num_rows;//cuenta el numero de filas
 if ($nf>=1) $datos=1;
@@ -21,10 +21,10 @@ else {
 <?php while($representt=mysqli_fetch_array($result)){?>
 	<tr>
         <td>
-        	<button title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $representt['idrepresentante']?>,'mostraEditarRepresentante','rse');"><?php echo $representt['apellidoRe']?>&nbsp<?php echo $representt['nombreRe']?></button>
+        	<button title="clic para entrar.." onclick="gestionarRepresentante(<?php echo $representt['codigoRe']?>,'mostraEditarRepresentante','rse');"><?php echo $representt['apellidoRe']?>&nbsp<?php echo $representt['nombreRe']?></button>
         </td>
         <td>
-        	<button title="clic para entrar.." onclick="adminRegistrarEstablecimiento(<?php echo $representt['idrepresentante']?>);">Agregar Establecimiento</button>
+        	<button title="clic para entrar.." onclick="adminRegistrarEstablecimiento(<?php echo $representt['codigoRe']?>);">Agregar Establecimiento</button>
         </td>
 	</tr>
 <?php } ?>

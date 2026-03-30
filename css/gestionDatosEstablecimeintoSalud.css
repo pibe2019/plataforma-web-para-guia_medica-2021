@@ -6,6 +6,11 @@
 html{
 	font-size: 16px;
 }
+*{
+	margin: 0px;
+	padding: 0px;
+	box-sizing: border-box;
+}
 .loader {
     position: fixed;
     left: 0px;
@@ -23,12 +28,26 @@ html{
 	*background: 50% 50% no-repeat rgb(249,249,249) ;
 	object-fit: cover;
 }
-
-*{
-	margin: 0px;
-	padding: 0px;
-	box-sizing: border-box;
+#imagenPrevia{
+	margin-left: auto;
+	margin-right: auto;
 }
+#imagenPrevia img{
+	max-width: 150px;
+	height: auto;
+	cursor: pointer;
+}
+#inputt{/*boton ingresar y seguir cuando llenas x prmera vez datos del stablecimiento*/
+	margin-bottom: 13px;/*espacio entre el*/
+}
+#imagene{	
+	display: none;
+}
+#botonHijo{
+	margin-bottom: 1%;
+	cursor: pointer;
+}
+
 /*FALTA DISMINUUIR EL MARGIN DEL CONTENEDOR DE MENU*/
 body{
 	padding: 0px;
@@ -53,7 +72,7 @@ body{
 #mostrarMenu{
 	*background-color: blue;
 	width: calc(100% - 65.5px);
-	border: 1px solid;
+	*border: 1px solid;
 	margin-left:65.5px;
 	transition: all 500ms linear;/*se contrae lentamente*/
 }
@@ -151,10 +170,9 @@ details[open] summary{
 	background-color: #F75B50;
 }
 #detallemenu{
-	border:1px solid red;
+	*border:1px solid red;
 	*display: flex;
 	justify-content: center;
-
 }
 aside{
 	padding-top: 0px;
@@ -168,7 +186,7 @@ aside{
 }
 /* corre el contenedor principal cuando se expanda el menu lateral*/
 #mostrarMenu.mostrarMenu-expande{
-	border: 1px solid;
+	*border: 1px solid;
 	margin-left:206.5px;
 	transition: all 500ms linear;/*se expande lentamente*/
 	width: calc(100% - 207.5px);
@@ -347,7 +365,7 @@ footer{
 	font-family: 'Lato', sans-serif;
 	display: block;
 }
-#descripcionAtencionDoctorEE, #horarioDoctorEE{/*textarea*/
+#descripcionAtencionDoctorEE{/*textarea*/
 	width: 450px;
 	max-width: 450px;
 	height: 100px;
@@ -440,7 +458,7 @@ footer{
 	font-family: 'Lato', sans-serif;
 	display: block;
 }
-#descripcionAtencionDoctorE, #horarioDoctorE{/*textarea*/
+#descripcionAtencionDoctorE{/*textarea*/
 	width: 450px;
 	max-width: 450px;
 	height: 100px;
@@ -735,4 +753,93 @@ tr td #buttonEstado img{
 	padding: 3px 5px;
 	border: 1px solid #F08989;
 	border-radius: 3px;
+}
+
+/*STILO DE LA FOTO DEL ESTABLECIMIENTO QUE SE MUESTRA D LA BD */
+.foto{/*de la etiqueta img donde se muestra la imagen de la bd*/
+	cursor: pointer;
+	min-width: 10%;
+	max-width: 40%;
+	max-height: 100px;
+	border-radius: 5px;
+	*-webkit-transform: rotate(90deg);
+}
+#imagenDeBd{/*div que contienen la imagen de la bd*/
+	text-align: center;
+}
+.noMostrarImagenBd{
+	display: none;
+}
+/*id de la etiqueta img que muestra la nueva foto que seleccionaste de la pc  movil*/
+#imagenPrevia2{
+	text-align: center;
+}
+#imagenPrevia2 img{
+	border-radius: 5px;
+	min-width: 10%;
+	max-width: 40%;
+	max-height: 100px;
+	cursor: pointer;
+}
+/*modal de la imagen seleccionada de la pc u movil*/
+.modal-containerImagen{
+}
+.modal-containerImagen.active{
+	position: fixed;
+	margin-top: 10%;
+	width: 100%;
+	height: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow-y: scroll;
+	top: 0;
+    left:0;
+
+}
+.modal-containerImagen img{
+	z-index: 1;
+	transition: transform 0.9s;
+}
+.modal-containerImagen.active img{
+	transform: scale(3, 3);
+}
+
+.modal-containerImagen.active::after{
+	content: '';
+	position: fixed;
+	width: 100%;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, .70);
+	z-index: 0;
+	top: 0;
+    left:0;
+}
+/*agregador al ultimo*/
+/*buscador de doctoress*/
+#iconBusqueda:hover{
+	background: #E4E3E3;
+	cursor: pointer;
+	border-radius: 4px;
+}
+#busqueda{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+#busquedaDoc{
+	border: 1.5px solid #2087FF;
+	padding-left: 1px;
+	height: 20px;
+	margin-right: 3px;
+	border-radius: 4px;
+}
+/*modal especialidades botonoes*/
+input#gtse{
+	border: 1px solid #DF5B5B;
+	border-radius:3px;
+	padding: 2px;
+}
+#gtse:hover{
+	background: #D1E6F7;
 }

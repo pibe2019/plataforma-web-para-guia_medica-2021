@@ -13,26 +13,38 @@
     return (key == 97 || key == 100)}
 	</script>
 
-	<table BORDER=1 CELLSPACING=1 CELLPADDING=1 WIDTH="30%">
+	<div id="contenedorAdminEspecialidadesStyle">
+	<table BORDER=1>
+		<caption>tabla de especialidades medicas</caption>
 	<tr>
-	<th WIDTH="50px">Codigo</th>
-	<th WIDTH="5%">Nombre</th>
-	<th>Estado</th>
-	<td><button onclick="gestionarAdminEspecialidad(0,0,0,'ag');">Add+</button></td>
-	<td><button onclick="gestionarAdminEspecialidad(0,0,0,'c');">Cerrar</button></td>
+	<th scope="col" >Cod.</th>
+	<th scope="col" >Especialidades</th>
+	<th scope="col" >Est.</th>
+	<td WIDTH="39px"><button onclick="gestionarAdminEspecialidad(0,0,0,'ag');">Add+</button></td>
+	<td WIDTH="45px"><button onclick="gestionarAdminEspecialidad(0,0,0,'c');">Cerrar</button></td>
 	</tr>
-</table>
-<div id="mostraEspecialidades"><!--class="bodyModalGestionarDoctor" referencia, pero tiene  q ser un name diferente  -->
-<table BORDER=1 CELLSPACING=1 CELLPADDING=1 WIDTH="30%">
-	
 	<?php while ($especialidades=mysqli_fetch_array($resultEspecialidades))  {  ?>
 	<tr>
-		<td><input disabled value="<?php echo $especialidades['codigoEspecialidad'] ?>"></td>
-		<td><input disabled type="text" value="<?php echo $especialidades['nombreEspecialidad'] ?>"></td>
-		<td><input disabled type="text" value="<?php echo $especialidades['estadoEspecialidad'] ?>"></td>
+		<td ><?php echo $especialidades['codigoEspecialidad'] ?></td>
+		<td ><?php echo $especialidades['nombreEspecialidad'] ?></td>
+		<td ><?php echo $especialidades['estadoEspecialidad'] ?></td>
 		<td><input type="button" onclick="gestionarAdminEspecialidad(<?php echo $especialidades['codigoEspecialidad'] ?>,0,0,'m');" value="Modificar">
 		    <input type="button" onclick="gestionarAdminEspecialidad(<?php echo $especialidades['codigoEspecialidad'] ?>,0,0,'e');" value="Eliminar"></td>
 	</tr>
 <?php } ?>
 </table>
+<div id="mostraEspecialidades"><!--class="bodyModalGestionarDoctor" referencia, pero tiene  q ser un name diferente  -->
+<!--<table BORDER=1 WIDTH="56%">
+	<caption>contenido</caption>
+	<?php while ($especialidades=mysqli_fetch_array($resultEspecialidades))  {  ?>
+	<tr>
+		<td MIN-WIDTH="60px"><?php echo $especialidades['codigoEspecialidad'] ?></td>
+		<td WIDTH="60%"><?php echo $especialidades['nombreEspecialidad'] ?></td>
+		<td MIN-WIDTH="58px"><?php echo $especialidades['estadoEspecialidad'] ?></td>
+		<td><input type="button" onclick="gestionarAdminEspecialidad(<?php echo $especialidades['codigoEspecialidad'] ?>,0,0,'m');" value="Modificar">
+		    <input type="button" onclick="gestionarAdminEspecialidad(<?php echo $especialidades['codigoEspecialidad'] ?>,0,0,'e');" value="Eliminar"></td>
+	</tr>
+<?php } ?>
+</table>-->
+</div>
 </div>

@@ -6,7 +6,7 @@
 
 body{
 background:white;/*  #FFF3EE;/*el color de toda la pestaña de solicitar*/
-	font-family: "Ubuntu", helvetica;
+	font-family: "Ubuntu", "helvetica","sans-serif";
 }
 /* a{
 	text-decoration: none;
@@ -152,9 +152,7 @@ h3{
 }
 /*RESPONSIVE MOVILES*/
 @media screen and (max-width: 500px) {
-.contenedor-tabs{
-	
-}
+
 h3{
 	font-size: 15px;
 	transition: all 0.4s;

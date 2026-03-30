@@ -20,6 +20,7 @@ if ($accion == 'e') {//eliminar
 if ($accion == 'a') {//actualizar
 	if ($nfdni==0) {//dni valido	
 	if ($nf==0) {//correo valido
+		if($_POST["condicion"]=="rce"){
 	$respuesta=mysqli_query($cn,"call updateRepresentante('$_POST[codRepresentante]',
 		                                                  '$_POST[nombre]',
 		                                                  '$_POST[apellido]',
@@ -27,7 +28,18 @@ if ($accion == 'a') {//actualizar
 		                                                  '$_POST[correo]',
 		                                                  '$_POST[pass]',
 		                                                  '$_POST[estado]',
+		                                                  '$_POST[tipo]',
+		                                                  '$_POST[mostrarEstable]')");
+}else{
+	$respuesta=mysqli_query($cn,"call updateRepresentanteSinEstableci('$_POST[codRepresentante]',
+		                                                  '$_POST[nombre]',
+		                                                  '$_POST[apellido]',
+		                                                  '$_POST[dni]',
+		                                                  '$_POST[correo]',
+		                                                  '$_POST[pass]',
+		                                                  '$_POST[estado]',
 		                                                  '$_POST[tipo]')");
+}
 	$result= 2;
 	$fa=$cn->affected_rows;//filas afectadas
 	//echo $fa;

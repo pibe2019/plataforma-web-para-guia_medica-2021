@@ -2,7 +2,7 @@
 *{
 	margin: 0;
 	padding: 0;
-	font-family: arial;
+	font-family: arial,verdana,sans-serif;
 	box-sizing: border-box;
 
 }
@@ -59,7 +59,7 @@ list-style: none;
 	transform: rotateY(0deg) scale(1);
 	transition: all 0.7s;/*velocida de desgloce de las opciones de acceder*/
 }
-.papa:before{/*(espacios afectan)menu ul li ul  LA flechica q apunta  hacia productos*/
+.papa::before{/*(espacios afectan)menu ul li ul  LA flechica q apunta  hacia productos*/
 	*border: 1px solid red;
 	content: '';
 	width: 0;
@@ -75,7 +75,7 @@ list-style: none;
 	position: relative;
 }
 .menu ul li ul li:hover > ul{
-	transform: rotateY(0deg); scale(1);
+	transform: rotateY(0deg); /*scale(1);*/
 }
 /*responsi a dispositivos moviles*/
 @media screen and (max-width: 545px){
@@ -96,7 +96,7 @@ list-style: none;
 	background: rgba(57,133,248,.97); 
 	font-size: 20px;
     }
-    .papa:before{
+    .papa::before{
     	margin-left: 80px;
     }
     a{
@@ -113,7 +113,7 @@ list-style: none;
     
 }
 @media screen and (max-width: 361px){
-	.papa:before{
+	.papa::before{
     	margin-left: 80px;
     	margin-top: -10px;
     }
@@ -144,7 +144,7 @@ list-style: none;
 		*border:1px solid red;
 		*margin-left: -50px;
 	}
-	.papa:before{
+	.papa::before{
     	margin-left: 65px;
     	margin-top: -10px;
     }
@@ -160,7 +160,7 @@ list-style: none;
      .menu ul li .papa{
 		margin-left: -50px;
 	}
-	.papa:before{
+	.papa::before{
     	margin-left: 55px;
     }
 

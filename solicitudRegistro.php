@@ -27,13 +27,13 @@
 		<!--<form action="" method="post" id="r">-->
 			<form id="r">
 			<!--<div class="rr">-->		
-			    <input type="text" required class="input" id="nombres" onKeyPress="return soloLetras(event)" maxlength="30" >
+			    <input type="text" class="input" id="nombres" onKeyPress="return soloLetras(event)" maxlength="30" >
 				<label class="label">nombre</label>
 				
-			    <input type="text" required class="input" id="apellidos" onKeyPress="return soloLetras(event)" maxlength="30">
+			    <input type="text" class="input" id="apellidos" onKeyPress="return soloLetras(event)" maxlength="30">
 				<label class="label">apellido</label>
 				
-			    <input type="text" required class="input"  id="dni" onKeyPress="return soloNumeros(event)" maxlength="8">
+			    <input type="text" class="input"  id="dni" onKeyPress="return soloNumeros(event)" maxlength="8">
 				<label class="label">dni<span class="req">*</span></label>
 				
 			    <input type="email" required="" class="input" id="email" maxlength="50">

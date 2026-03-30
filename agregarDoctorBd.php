@@ -11,7 +11,8 @@ include('conexion.php');
 ?>
 <div class="bodyModalAgregarDoctor">
 		<form id="agregarNuevoDoctor">
-		 <H1>Agregar Doctor</H1>
+		 <H1 style="margin-bottom: 5px;">Agregar Doctor</H1>
+     <label id="labelRNE">Registro Nacional de Especialista (RNE)</label> 
      <div id="nomApellidoModalAddDoc">
 		  <label id="labelNombre">Nombre
       <input type="hidden" id="codEstablecimientoDoctor" value="<?php echo $codigoEstablecimiento; ?>">
@@ -31,18 +32,24 @@ include('conexion.php');
             <?php } ?>
 		  </select></label>
       <div id="edadColegioaturaPrecioAddDoc">
-          <label id="labelEdadAddDoc">Edad&nbsp;
-          <input type="number" class="edadInput" required="true" maxlength="2" onKeyPress="return soloNumeros(event)" id="edadDoctorE">
+          <label id="labelEdadAddDoc">RNE&nbsp;
+          <input type="text" class="edadInput" required="true" maxlength="5" onKeyPress="return soloNumeros(event)" id="edadDoctorE">
           </label>
           <label id="labelColegiaturaAddDoctor">Nº Colegiatura&nbsp;
           <input type="text" class="colegiaturaInput" required="true" onKeyPress="return soloNumeros(event)" id="numColegiaturaDoctorE" maxlength="5"></label>
           <label id="labelPrecioConsultaAddDoctor">Precio consulta&nbsp;
-          <input type="text" class="precioInput" onKeyPress="return soloPrecio(event)" id="precioDoctorE"></label>
+          <input type="text" step="0.10" placeholder="0.0" class="precioInput" onKeyPress="return soloPrecio(event)" id="precioDoctorE"></label>
       </div>
           <label id="labelDescripcionTipoAtencion">Descripcion tipo de atencion</label>
-          <textarea type="text" id="descripcionAtencionDoctorE" class="descripcionAtencionInput" required="true" maxlength="300"></textarea>
-          <label id="labelHorarioDeAtencion">Horario de atencion</label>
-          <textarea type="text" class="horarioInput" maxlength="300" id="horarioDoctorE"></textarea>
+          <textarea type="text" id="descripcionAtencionDoctorE" class="descripcionAtencionInput" required="true" maxlength="2200"></textarea>
+
+          <label id="labelHorarioDeAtencion">Nº de contacto&nbsp;
+          <input type="text" class="telefonoDocInput" id="telefonoDocE" maxlength="13" onKeyPress="return soloNumeros(event)" style="width: 100px;"></label>
+          <label id="labelHorarioDeAtencion">Dir.Instagram&nbsp;
+          <input type="text" class="instagramDocInput" id="instagramDocE" style="width: 280px;"></label>          
+          <label id="labelHorarioDeAtencion">Dir.Facebook&nbsp;
+            <input type="text" class="horarioInput" id="horarioDoctorE" style="width: 280px;"></label>
+          <!--<textarea type="text" class="horarioInput" maxlength="300" id="horarioDoctorE"></textarea>-->
       <div id="addDocButton">
           <input type="button" value="Guardar"class="inputt" onclick="registraCambioONuevoDoctor(agregarNuevoDoctor,'agregar');">&nbsp;&nbsp;&nbsp;
           <input type="button" value="Cerrar"class="inputt" onclick="cerrarEditarDoctor();">

@@ -25,7 +25,7 @@
    }
     section #mostrarMenu.mostrarMenu-expande{/*agrega la clase cuando se da click al toggle para q no se corra el contenedor principal*/
 	*background-color: red;
-	border: 1px solid;
+	*border: 10px solid;
 	margin-left:0px;
 	width: 100%;
 	transition: all 500ms linear;/*se expande lentamente*/
@@ -59,7 +59,7 @@
     #labelPrecioConsultaEditDoctor,#labelEdadEditDoc,#labelColegiaturaEditDoctor{
 		margin-top: 5px;
 	}
-    .bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE{/*textarea*/
+    .bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE,#instagramDocEE{/*textarea*/
     	min-width: 250px;
     	width: 250px;
     	max-width: 280px;
@@ -84,7 +84,7 @@
 	#labelPrecioConsultaAddDoctor,#labelEdadAddDoc,#labelColegiaturaAddDoctor{
 		margin-top: 5px;
 	}
-	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE{/*textarea*/
+	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE,.bodyModalAgregarDoctor #instagramDocE{/*textarea*/
     	min-width: 250px;
     	width: 250px;
     	max-width: 280px;
@@ -291,7 +291,7 @@
   }
   @media screen and (max-width: 340px){
   	/*modal editar doc*/
-  	.bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE{/*textarea*/
+  	.bodyModal #descripcionAtencionDoctorEE,.bodyModal #horarioDoctorEE,.bodyModal #instagramDocEE{/*textarea*/
     	max-width: 250px;
     	transition: all 500ms linear;/* lentamente*/
     }
@@ -304,7 +304,7 @@
 		width: 270px;
 		transition: all 800ms linear;/*se expande lentamente*/
 	}
-	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE{/*textarea*/
+	.bodyModalAgregarDoctor #descripcionAtencionDoctorE,.bodyModalAgregarDoctor #horarioDoctorE,.bodyModalAgregarDoctor #instagramDocE{/*textarea*/
     	max-width: 250px;
     	transition: all 500ms linear;/* lentamente*/
     }

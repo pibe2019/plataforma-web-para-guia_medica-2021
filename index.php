@@ -10,11 +10,12 @@
 	<link rel="stylesheet" type="text/css" href="css\estiloGestionAdmin.css">	
 	<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>-->
 	 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+	 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 	<!--<script src="solicitudRegistro.js"></script>-->
 </head>
 <body class="body">
 	<div id="noMueve">
-	<h2 class="geo"><font> Geolocaliza tu establecimiento de Salud</font></h2>
+	<h2 class="geo"> Geolocaliza tu establecimiento de Salud</h2>
 	<header>
 		<nav class="menu">
 			<ul>
@@ -24,7 +25,7 @@
 				<li id="li">Acceder
 					<ul class="papa">
 						<!--<a href="#" onclick="cargaurl('accesoUsuarioWeb.php','detalle1');" style="text-decoration: none; color: black;"><li>Usuario</li></a>-->
-						<a href="accesoUsuarioWeb.php" target="_blank" style="text-decoration: none; color: black;"><li>Usuario</li></a>
+						<a href="accesoUsuarioWeb.php" target="_blank" style="text-decoration: none; color: black;"><li>Representante</li></a>
 						<a href="#" onclick="cargaurlAdmin('accesoAdminWeb.php','detalle1');" style="text-decoration: none; color: black;"><li>Administrador</li></a>
 					</ul>
 

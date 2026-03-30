@@ -124,9 +124,16 @@
   align-content: center;
   background: #fff;
 }
+#formularioNuevoEstablecimientoDeSalud{
+  text-align: center;
+}
+#aasaaa{/*div q contienen el formulario de nuevo establecimiento*/
+  *border: 1px solid;
+  display: inline-block;
+}
 #adminModalMenuEstablecimiento{
    overflow-y:scroll;
-   overflow-x:hidden;
+   overflow-x:scroll;
     position: absolute;
   width: 70%;
   height: 80%;
@@ -195,13 +202,14 @@
 }
 
 #mostraEspecialidades{
+  margin-top: 5px;
   overflow-y:scroll;
-   overflow-x:hidden;
-  height: 200px;
+   overflow-x:scroll;
+  height: 460px;
 }
 /*BODY DEL CONTENEDOR ADMIN cuando ingresa*/
 #bodyAdmin{
-   border:1px solid red;
+  *border:1px solid red;
   margin-top: 0.2px;
   font-family:Arial,Helvetica, sans-serif;
   margin-left:70px;
@@ -212,7 +220,7 @@
   transition: all 500ms linear;
 }
 #bodyAdmin.mostrarBody-expande{
-   border:1px solid black;
+   *border:1px solid black;
   margin-top: 0.2px;
   font-family:Arial,Helvetica, sans-serif;
   *margin: 0px;
@@ -317,3 +325,109 @@ aside .toggle-btnA span{
   cursor: pointer;
   transition: all 300ms;
 }
+/*STILO DE LA FOTO DEL ESTABLECIMIENTO QUE SE MUESTRA D LA BD */
+#imagene, #imagener{/*input de tipo file, para que no se muestre*/ 
+  display: none;
+}
+#botonHijo{
+  margin-bottom: 1%;
+  cursor: pointer;
+}
+.fotoclass{/*de la etiqueta img donde se muestra la imagen de la bd*/
+    cursor: pointer;
+  min-width: 10%;
+  max-width: 40%;
+  max-height: 100px;
+  border-radius: 5px;
+}
+#imagenDeBd{/*div que contienen la imagen de la bd*/
+  text-align: center;
+}
+.noMostrarImagenBd{
+  display: none;
+}
+/*id de la etiqueta img que muestra la nueva foto que seleccionaste de la pc  movil*/
+#imagenPrevia2{
+  *margin-top: 2%;
+  text-align: center;
+}
+#imagenPrevia2 img{
+  border-radius: 5px;
+  min-width: 10%;
+  max-width: 40%;
+  max-height: 100px;
+  cursor: pointer;
+}
+/*modal de la imagen seleccionada de la pc u movil*/
+.modal-containerImagen{
+}
+.modal-containerImagen.active{
+  position: fixed;
+  margin-top: 10%;
+  width: 100%;
+  height: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: scroll;
+  top: 0;
+    left:0;
+
+}
+.modal-containerImagen img{
+  z-index: 1;
+  transition: transform 0.9s;
+}
+.modal-containerImagen.active img{
+  transform: scale(3, 3);
+}
+
+.modal-containerImagen.active::after{
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, .70);
+  z-index: 0;
+  top: 0;
+    left:0;
+}
+/*para modal de tipod e service de especialidades*/ 
+.agregarDocAdmin{/*fondo transparente q contiene al modal*/
+  position: fixed;/*par q se qede jijo*/
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.70);
+    display: none;/* para q no se muestre el modal automaticamente*/
+    /*top: -100vh;*/
+    top: 0;
+    left:0; 
+}
+
+
+/*estilo de la seccion establecimiento agregar,eliminar,modificar*/
+#contenedorAdminEspecialidadesStyle{
+
+}
+/*modal */
+/*modal especialidades botonoes*/
+input#gtseAdmin{
+  border: 1px solid #DF5B5B;
+  border-radius:3px;
+  padding: 2px;
+}
+#gtseAdmin:hover{
+  background: #D1E6F7;
+}
+.bodyModalAdmin{
+  *min-width: 280px;
+  border-radius: 10px;
+    margin-top: 5%;
+  display: inline-flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+}
+/*interface especialidades medicas agregar y modificar*/

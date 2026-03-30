@@ -10,6 +10,7 @@
         $cn->close();//ciera la coneccion
     }
 ?>
+
 <script type="text/javascript">
     //"\u00F1"
         function soloNumeros(e){
@@ -20,7 +21,7 @@
         return ((key >= 48 && key <= 57) || key == 46 || key == 44)}
          function soloLetras(e){
         var key = window.Event ? e.which : e.keyCode
-        return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 47))}
+        return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 45))}
         /*function soloLetras(e){
         var key = window.Event ? e.which : e.keyCode
         return ((key >= 65 && key <= 90) || (key >= 97 && key <= 122) || key == 32 )}*/
@@ -38,11 +39,11 @@
         <td>Especialidad</td>
         <td>Nombre</td>
         <td>Apellido</td>
-        <td>Edad</td>
-        <td>Colegiatura</td>
-        <td>descripcion de la atencion</td>
+        <td>RNE</td>
+        <td>CMP</td>
+        <!--<td>descripcion de la atencion</td>-->
         <td>Precio Consulta</td>
-        <td>Horario Atencion</td>
+        <!--<td>Facebook</td>-->
         <TD><button onclick="gestionarAdminDoctor('ag',0);">Agregar<br/>Doctor</button></TD>
     </tr>
 <?php
@@ -58,11 +59,11 @@ while ($listardoctores=mysqli_fetch_array($docDelEstablecimiento)) {
         <TD><?php echo $listardoctores['nombreEspecialidad'] ?></TD>
         <TD><?php echo $listardoctores["nombreDoctor"]; ?></TD>
         <TD><?php echo $listardoctores["apellidoDoctor"]; ?></TD>
-        <TD><?php echo $listardoctores["edadDoctor"]; ?></TD>
+        <TD><?php echo $listardoctores["rneDoctor"]; ?></TD>
         <TD><?php echo $listardoctores["numColegiaturaDoctor"]; ?></TD>
-        <TD><?php echo $listardoctores["descripcionTipoAtencionDoctor"] ?></TD>
+        <!--<TD><?php echo $listardoctores["descripcionTipoAtencionDoctor"] ?></TD>-->
         <TD><?php echo $listardoctores["precioAtencionDoctor"]; ?></TD>
-        <TD><?php echo $listardoctores["horarioAtencionDoctor"]; ?></TD>
+        <!--<TD><?php echo $listardoctores["facebookDoctor"]; ?></TD>-->
         <?php
         if ($listardoctores["mostrarDoctor"]== 's') { ?>
               <td class=" <?php echo ($listardoctores["mostrarDoctor"]=='s')?'color-azul':'sin-rojo' ?>"><input type="button" value="Desabilitar" onclick="cambiarAdminMostrarDoctor('<?php echo $listardoctores['codigoDoctor'] ?>','n');"></td>

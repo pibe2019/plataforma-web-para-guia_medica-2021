@@ -3,7 +3,7 @@
     $cn= Conectarse();
     $codigoUsuario  = $_POST["codigo"];
     $virgen = $_POST["virgen"];
-        $sql="select codigoEstablecimiento from establecimientodesalud where codigoUsuarioRepresentante='$codigoUsuario' and estadoEstablecimiento='a' ";
+        $sql="select codigoEstablecimiento from establecimientodesalud where codigoRe ='$codigoUsuario' and estadoEstablecimiento='a' ";
         $result=mysqli_query($cn,$sql);
         $nf=$result->num_rows;//cuenta el numero de filas
         $codigoEstablecimiento=mysqli_fetch_array($result);
@@ -30,13 +30,16 @@
         function soloPrecio(e){
         var key = window.Event ? e.which : e.keyCode
         return ((key >= 48 && key <= 57) || key == 46 || key == 44)}
+        /*function soloLetras(e){
+        var key = window.Event ? e.which : e.keyCode
+        return ((key >= 65 && key <= 90) || (key >= 97 && key <= 122))}*/
         function soloLetras(e){
         var key = window.Event ? e.which : e.keyCode
-        return ((key >= 65 && key <= 90) || (key >= 97 && key <= 122))}
+       return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 47))}
      </script>
 
      <div class="contenedorAddDoctorPrimeraVez">
-        <h4>solo necesitar registrar 1 doctor por ahora</h4>
+        <h4>solo se necesita registrar 1 doctor por ahora</h4>
     <form id="registrarDoc">
         <label>Especialidad
         <select name="especialidad" id="especialidad">
@@ -48,11 +51,16 @@
         </select></label>
             <input type="text" id="nombre" placeholder="nombre del doctor" title="nombre del doctor" required="true" onKeyPress="return soloLetras(event)" maxlength="50">
             <input type="text" id="apellido" placeholder="apellido del doctor" title="apellidos del doctor" required="true" maxlength="50" onKeyPress="return soloLetras(event)">
-            <input type="number" id="edad" placeholder="edad" title="edad del doctor" required="" maxlength="2" onKeyPress="return soloNumeros(event)">
-            <input type="text" id="colegiatura" placeholder="numero de colegiatura" title="ºN colegiatura" maxlength="6" onKeyPress="return soloNumeros(event)">
-            <textarea type="text" id="descripcionAtencion" placeholder="descripcion del tipo de atencion" title="descripcion del tipo de atención" maxlength="300"></textarea>
-            <input type="text" id="precio" placeholder="precion consulta" title="precio de la consulta" onKeyPress="return soloPrecio(event)">
-            <textarea type="text" id="horario" placeholder="horarios de atencion, porfavor coleque un '*' seguido con el dia de la semana, ejemplo: *lunes=...." title="horarios de atencion" maxlength="300"></textarea>
+            <input type="text" id="edad" placeholder="registro nacional de especialista(RNE)" title="registro nacional de especialista" maxlength="5" onKeyPress="return soloNumeros(event)">
+            <input type="text" id="colegiatura" placeholder="numero de colegiatura" title="número de colegiatura" maxlength="5" onKeyPress="return soloNumeros(event)">
+            <textarea type="text" id="descripcionAtencion" placeholder="descripcion del tipo de atención" title="descripcion del tipo de atención" maxlength="2200"></textarea>
+            <input type="text" step="0.10" id="precio" placeholder="precion consulta 0.0" title="precio de la consulta" onKeyPress="return soloPrecio(event)">
+            <!--<textarea type="text" id="horario" placeholder="dirección de facebook" title="dirección de facebook" maxlength="100"></textarea>-->
+            <input type="text" id="idinstagram" placeholder="dirección de instagram" title="dirección de instagram" maxlength="100">
+
+            <input type="text" id="idfacebook" placeholder="dirección de facebook" title="dirección de facebook" maxlength="100">
+            <input type="text" id="idTelefono" placeholder="numero de contacto" title="numero de contacto" maxlength="15">
+
             <input type="button" value="Ingresar y seguir"class="inputt" onclick="validarIngresoDoctor(registrarDoc,codigo);">
             </form>
      </div>

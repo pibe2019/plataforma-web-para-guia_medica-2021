@@ -4,7 +4,7 @@ $cn= Conectarse();
 $email =$_POST["email"];
 $dni =$_POST["dni"];
 
-$sqlverificarDni="SELECT * from representante where dniRe='$dni' and estadoRe='a' ";
+$sqlverificarDni="SELECT * from representante where dniRe='$dni' ";
 $resultVerificacionDni=mysqli_query($cn,$sqlverificarDni);
 $nfDni=$resultVerificacionDni->num_rows;//cuenta el numero de filas
 

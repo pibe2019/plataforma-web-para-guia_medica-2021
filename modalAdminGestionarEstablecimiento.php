@@ -30,10 +30,10 @@ $cn->close();//ciera la coneccion
 		/*var codigo2 =  <?php echo $codigoUsuarioRepresentante ?>;no es necesario x q el dato esta en la pagina de inicio "administrarEstablecimientoSalud"*/
 	 	function soloNumeros(e){
 	    var key = window.Event ? e.which : e.keyCode
-	    return (key >= 48 && key <= 57)}
+	    return (key >= 48 && key <= 57) || (key==43)}
 	             function soloLetras(e){
         var key = window.Event ? e.which : e.keyCode
-        return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 47))}
+        return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 45))}
 	   /* function soloLetras(e){
 	    var key = window.Event ? e.which : e.keyCode
 	    return ((key >= 65 && key <= 90) || (key >= 97 && key <= 122) || (key == 32 || key == 164) )}*/
@@ -50,7 +50,7 @@ $cn->close();//ciera la coneccion
 	while ($datos=mysqli_fetch_array($result)) {
 ?>
 <meta charset="utf-8">
-     <form id="actualizar">
+     <form method="post" id="actualizar" enctype="multipart/form-data">
      	<TR><TH colspan="3">Datos Generales del Establecimeinto de salud</TH></TR>
      <TR>
      	<TH>Codigo Establecimiento</TH>
@@ -58,7 +58,7 @@ $cn->close();//ciera la coneccion
 	</TR>
 	<TR>
      	<TH>Codigo del Representante</TH>
-		<td colspan="2"><input disabled type="" id="codRepresentent" value="<?php echo $datos['codigoUsuarioRepresentante']?>"></td>
+		<td colspan="2"><input disabled type="" id="codRepresentent" value="<?php echo $datos['codigoRe']?>"></td>
 	</TR>
 	<TR>
 		<TH WIDTH="29%">&nbsp;Nombre Establecimiento&nbsp;</TH>
@@ -112,12 +112,12 @@ $cn->close();//ciera la coneccion
 	</TR>
 	<TR>
 	    <TH>&nbsp;Numero de atencion al cliente&nbsp;</TH>	
-		<TD class="datos1"><input disabled type="text" id="numeroAtencion" class="numeroAtencioInput" maxlength="15" minlength="9" onKeyPress="return soloNumeros(event)" value="<?php echo $datos["numeroDeAtencionEstablecimiento"] ?>"></TD>
+		<TD class="datos1"><input disabled type="text" id="numeroAtencion" class="numeroAtencioInput" maxlength="13" minlength="6" onKeyPress="return soloNumeros(event)" value="<?php echo $datos["numeroDeAtencionEstablecimiento"] ?>"></TD>
 		<td><input type="button" value="Editar" onclick="habilitarInputsEditarEstablecimiento('numeroAtencioInput');"></td>
 	</TR>
 	<TR>	
 		<TH>&nbsp;Whatssap&nbsp;</TH>
-		<TD class="datos1"><input disabled type="text" id="whatssap" class="whatssapInput" maxlength="9" minlength="9" onKeyPress="return soloNumeros(event)" value="<?php echo $datos["whatssapEstablecimiento"] ?>"></TD>
+		<TD class="datos1"><input disabled type="text" id="whatssap" class="whatssapInput" maxlength="13" minlength="9" onKeyPress="return soloNumeros(event)" value="<?php echo $datos["whatssapEstablecimiento"] ?>"></TD>
 		<td><input type="button" value="Editar" onclick="habilitarInputsEditarEstablecimiento('whatssapInput');"></td>
 	</TR>
 	<TR>
@@ -127,7 +127,7 @@ $cn->close();//ciera la coneccion
 	</TR>
 	<TR>	
 		<TH>&nbsp;Numero de emergencia&nbsp;</TH>
-		<TD class="datos1"><input disabled type="text" id="numeroEmergencia" class="numeroEmergenciaInput" onKeyPress="return soloNumeros(event)" maxlength="15" value="<?php echo $datos["numeroDeEmergenciaEstablecimiento"] ?>"></TD>
+		<TD class="datos1"><input disabled type="text" id="numeroEmergencia" class="numeroEmergenciaInput" onKeyPress="return soloNumeros(event)" maxlength="13" value="<?php echo $datos["numeroDeEmergenciaEstablecimiento"] ?>"></TD>
 		<td><input type="button" value="Editar" onclick="habilitarInputsEditarEstablecimiento('numeroEmergenciaInput');"></td>
 	</TR>
 	<TR>	
@@ -137,8 +137,22 @@ $cn->close();//ciera la coneccion
 	</TR>
 	<TR>	
 		<TH>&nbsp;Descripcion de servicios<br> del establecimiento&nbsp;</TH>
-		<TD  class="datos1"><textarea disabled type="text" id="descripcionServicios" class="descripcionServiciosInput" required maxlength="300"><?php echo $datos["descripcionServicioEstablecimiento"] ?></textarea></TD>
+		<TD  class="datos1"><textarea disabled type="text" id="descripcionServicios" class="descripcionServiciosInput" required maxlength="2700"><?php echo $datos["descripcionServicioEstablecimiento"] ?></textarea></TD>
 		<td><input type="button" value="Editar" onclick="habilitarInputsEditarEstablecimiento('descripcionServiciosInput');"></td>
+	</TR>
+	<TR>
+		<TH>&nbsp;Imagen referencial&nbsp;</TH>
+		<TD class="datos">
+			<input type="file" id="imagene" name="imagen" accept=".jpg,.jpeg,.png" onchange="displayPreview(this.files);">
+			<input disabled type="button" class="imagenInput" id="botonHijo" value="Cambiar Imagen" onclick="document.getElementById('imagene').click()">
+			<div id="imagenPrevia2" class="modal-containerImagen">
+				<img id="img1" />
+			</div>
+			<div id="imagenDeBd" class="modal-containerImagen">
+				<img id="fotoid" class="fotoclass" src="data:<?php echo $datos["tipoImagenEstablecimiento"]?>;base64,<?php echo base64_encode($datos["imagenEstablecimiento"])?>">
+			</div>
+		</TD>
+		<td><input type="button" value="Editar" onclick="habilitarInputsEditarEstablecimiento('imagenInput');"></td>
 	</TR>
 	<TR>	
 		<TH>&nbsp;Estado del Establecimiento<br>'a','d'&nbsp;</TH>
@@ -159,6 +173,6 @@ $cn->close();//ciera la coneccion
 </table>
 </div>
 
-
+<script type="text/javascript" src="js/provarImg2.js"></script>
 </body>
 </html>

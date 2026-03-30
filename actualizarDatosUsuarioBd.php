@@ -2,13 +2,13 @@
 include('conexion.php');
 $cn= Conectarse();
 $codUsuarioRepresentante = $_POST["codUsuario"];
-$sql="SELECT r.nombreRe, r.apellidoRe, r.dniRe, r.correoRe, r.passwordRe, r.idrepresentante, e.mostrarEstablecimiento FROM representante as r JOIN establecimientodesalud as e ON e.codigoUsuarioRepresentante=r.idrepresentante WHERE r.idrepresentante=$codUsuarioRepresentante and r.estadoRe='a' GROUP BY r.nombreRe, e.nombreEstablecimiento, e.mostrarEstablecimiento ";
+$sql="SELECT r.nombreRe, r.apellidoRe, r.dniRe, r.correoRe, r.passwordRe, r.codigoRe, e.mostrarEstablecimiento FROM representante as r JOIN establecimientodesalud as e ON e.codigoRe=r.codigoRe WHERE r.codigoRe=$codUsuarioRepresentante and r.estadoRe='a' GROUP BY r.nombreRe, e.nombreEstablecimiento, e.mostrarEstablecimiento ";
 $result=mysqli_query($cn,$sql);
 
 //$nf=$result->num_rows;//cuenta el numero de filas
 if ($result) {
 	$respuesta='si';
-}else $respuesta='no';
+}else {$respuesta='no';}
 ?>
 <script type="text/javascript">
 	$(document).ready(function () {
@@ -25,8 +25,8 @@ if ($result) {
 	    return (key >= 48 && key <= 57)}
 	    function soloLetras(e){
 	    var key = window.Event ? e.which : e.keyCode
-	    return ((key >= 65 && key <= 90) || (key >= 97 && key <= 122) || key == 32 )}
-	 </script>
+	    return ((key < 48 || key > 57) && (key < 91 || key > 95) && (key < 123 || key > 126) && (key < 33 || key > 47))}
+</script>
 <?php  
     while ($rslistar=mysqli_fetch_array($result)) {
 ?>
@@ -34,7 +34,7 @@ if ($result) {
 	
 
 <form class="formularioEditarUsuario"  accept-charset="utf-8">
-<a>Edita tu información de usuario</a>
+<a>Edita tu información de representante</a>
 <div class="label1">
 <label id="labelnombre">Nombre</label>
 <input type="text" id="nombreRe" value="<?php echo $rslistar["nombreRe"]?>" onKeyPress="return soloLetras(event)" maxlength="30">
@@ -73,9 +73,9 @@ if ($mostrar == 's') { ?>
 </select>
 <?php }?>
 </div>
-<input type="hidden" id="idrepresentante" value="<?php echo $rslistar["idrepresentante"]?>">
+<input type="hidden" id="idrepresentante" value="<?php echo $rslistar["codigoRe"]?>">
 <div class="label7">
-<input align="center" type="button" onclick="actualizarDatosUsuario();" value="Actualizar Informacion">
+<input  type="button" onclick="actualizarDatosUsuario();" value="Actualizar Informacion">
 <?php } ?>
 </div>
 </form>
