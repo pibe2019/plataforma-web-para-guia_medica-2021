@@ -1,0 +1,16 @@
+ESTABLECIMEINTO DE SALUD
+obligatorios----
+nombre establecimiento
+tipo establecimiento
+direccion
+longitud
+latitud
+descripcion de servicios del establecimento
+==============================================
+DOCTORES
+obligatorios----
+nombre
+apellido
+especialidad
+descripcion tipo atencion
+horario atencion//se cambio x dir.facebook y no es obligatorio
